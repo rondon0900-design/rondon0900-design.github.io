@@ -1,0 +1,18 @@
+{
+  "site_name": "暮らしの人気モノ図鑑",
+  "description": "楽天市場で本当に売れている人気アイテムを、レビュー件数の多い順に毎日自動で更新しています。",
+  "site_url": "https://YOUR_GITHUB_NAME.github.io/",
+  "owner": "暮らしの人気モノ図鑑 編集部",
+  "themes": [
+    {"slug": "furusato", "title": "ふるさと納税 返礼品", "keyword": "ふるさと納税 訳あり", "lead": "年末の駆け込みに。レビューの多い定番の返礼品です。"},
+    {"slug": "kashitsuki", "title": "加湿器", "keyword": "加湿器 スチーム", "lead": "冬の乾燥対策に。売れ筋の加湿器です。"},
+    {"slug": "denki-mofu", "title": "電気毛布", "keyword": "電気毛布 洗える", "lead": "電気代が安い暖房グッズの定番です。"},
+    {"slug": "suitopo", "title": "水筒・タンブラー", "keyword": "タンブラー 保温 保冷", "lead": "通勤・通学で人気の保温ボトルです。"},
+    {"slug": "protein", "title": "プロテイン", "keyword": "プロテイン ホエイ 1kg", "lead": "コスパで選ばれているプロテインです。"},
+    {"slug": "mineral-water", "title": "水・ミネラルウォーター", "keyword": "水 2l 48本", "lead": "まとめ買いで安い、箱買いの定番です。"},
+    {"slug": "toilet-paper", "title": "トイレットペーパー", "keyword": "トイレットペーパー まとめ買い", "lead": "日用品のまとめ買いにおすすめです。"},
+    {"slug": "mobile-battery", "title": "モバイルバッテリー", "keyword": "モバイルバッテリー 大容量", "lead": "PSE適合で人気のモデルです。"},
+    {"slug": "pillow", "title": "枕", "keyword": "枕 低反発 肩こり", "lead": "レビューで評価の高い枕です。"},
+    {"slug": "christmas-gift", "title": "クリスマスギフト", "keyword": "クリスマス プレゼント 人気", "lead": "クリスマスのプレゼント選びに。"}
+  ]
+}
