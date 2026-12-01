@@ -93,3 +93,5 @@ h2.rel-h{font-size:1rem;margin:18px 0 6px}
 .item-pages ul{list-style:none;padding:0}
 .item-pages li{margin:0 0 12px}
 .item-pages li a.btn{margin-top:4px;display:inline-block}
+.sheet-banner{border:2px solid #f28c28;background:#fff8f0;margin:12px 0 20px;padding:12px 16px}.sheet-banner .buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/*kaimono-cta*/.kaimono-cta{display:block;background:#f3fbf4;border:2px solid #06c755;border-radius:10px;margin:24px 0 8px;padding:12px 16px}.kaimono-cta p{margin:6px 0}.kc-btns{display:flex;flex-wrap:wrap;gap:10px}.kc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:22px;font-weight:700;text-decoration:none;flex:1 1 180px;text-align:center}.kc-mail{background:#1a73e8;color:#fff}.kc-line{background:#06c755;color:#fff}.kc-page{background:#fff;color:#222;border:1px solid #999}.kc-list{list-style:none;padding:0}.kc-list li{margin:6px 0}.kc-list label{display:flex;gap:8px;align-items:flex-start}.kc-list input{width:20px;height:20px;flex-shrink:0;margin-top:2px}@media print{header,footer,.kc-btns,.kc-noprint{display:none}}/*/kaimono-cta*/
