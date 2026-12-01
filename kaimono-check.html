@@ -9,7 +9,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SBSFC85H83');</script>
 <!-- 12/01 自動42番: BOOTHへのリンクのクリックを utm 別に数える（GA4 イベント booth_click） -->
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="booth.pm"]');if(!a)return;try{var u=new URL(a.href),q=u.searchParams;gtag('event','booth_click',{link_url:u.origin+u.pathname,utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
-<!-- 12/01 自動1番: 楽天・Amazonの広告リンクのクリックをページ別・置き場所別に数える（GA4 イベント aff_click）。楽天のレポートはページ別に分かれないため -->
+<!-- 12/01 自動1番: 楽天・Amazonの広告リンクのクリックをページ別・置き場所別に数える（GA4 イベント aff_click）。楽天のレポートはページ別に分かれないため。12/01 自動42番: 楽天リンクの行き先の utm_campaign / utm_content も送る（rakuten_utm.py） -->
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="rakuten.co.jp/hgc/"],a[href*="amazon.co.jp"],a[href*="amzn.to"]');if(!a)return;try{var s=/rakuten/.test(a.href)?'rakuten':'amazon',w=a.closest('[data-pos]'),d=new URL(a.href).searchParams.get('pc'),g=function(k){try{return d?new URL(d).searchParams.get(k)||'':''}catch(y){return ''}};gtag('event','aff_click',{store:s,link_pos:w?w.getAttribute('data-pos'):'other',link_text:(a.innerText||'').slice(0,40),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
 <!-- SEKAI_SEO_START -->
 <link rel="canonical" href="https://rondon0900-design.github.io/kaimono-check.html">
