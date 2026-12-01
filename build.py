@@ -105,7 +105,9 @@ PAGE = Template("""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 </body></html>""")
 
 THEME = Template("""<h1>{{ ((t.seo or {}).h1 or "")|replace("5選", "%d選" % items|length) or (t.title ~ (" 人気ランキング" if live else " おすすめ候補") ~ "・比較") }}</h1><p class="lead">{{ t.lead }}</p>
+{{ kw_answer }}
 {% if summary %}{{ summary }}{% elif guide %}<p class="pr"><a href="guide-{{ t.slug }}.html">選び方のポイントを先に読む → {{ guide.title }}</a></p>{% endif %}
+{{ early_table }}
 <h2 class="rank-h" id="rank">{{ (t.seo or {}).kw or t.title }}のおすすめ{{ items|length }}選を楽天市場・Amazonで比較</h2>
 <p class="cta-guide">気になる候補は、下のボタンから販売ページへ進めます。Amazonと楽天市場で、今の価格・送料・ポイントを見くらべてから選べます。</p>
 <ol class="rank">{% for it in items %}<li><div class="item-card">
@@ -143,7 +145,7 @@ main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.4rem}.lead{color:
 .price{font-size:1.1rem;font-weight:700;color:#b12704}.meta{font-size:.82rem;color:#666}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .btn{background:#bf0000;color:#fff;padding:10px 16px;min-height:44px;border-radius:22px;font-size:.9rem;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 220px;text-align:center;line-height:1.3}
-.btn::after{content:"\\203A";font-size:1.1rem}.btn small{font-size:.68rem;font-weight:400;opacity:.85;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.btn::after{content:"\\203A";font-size:1.1rem}.btn small{font-size:.68rem;font-weight:400;opacity:.85;border:1px solid currentColor;border-radius:4px;padding:0 4px;white-space:nowrap;flex-shrink:0}
 .btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
 .btn-amz{background:#ff9900;color:#111}
 .cta-guide{font-size:.88rem;color:#333;margin:8px 0 0}
@@ -230,11 +232,13 @@ CSS += _SUM_CSS
 from worry_sheets import CSS as _WORRY_CSS, worry_html, END_CSS as _END_CSS, end_pick_html  # 2026-12-01 自動49番: この悩みにはこのシート
 CSS += _WORRY_CSS + _END_CSS  # 2026-12-01 自動52番: 記事末尾の悩み別おすすめ1商品ボタン
 from worry_faq import CSS as _WFAQ_CSS, worry_section, faq_section
-from quick_table import CSS as _QT_CSS, quick_html  # 2026-12-01 今日やること323行目: 選び方チェック表・比較早見表  # 2026-12-01 自動10番: 悩み語の見出し・内部リンク・FAQ
+from quick_table import CSS as _QT_CSS, quick_html, jump_html, next_read_html, early_table_html, end_item_html  # 2026-12-01 自動24番: チェック表への案内・次に読む記事  # 2026-12-01 今日やること323行目: 選び方チェック表・比較早見表  # 2026-12-01 自動10番: 悩み語の見出し・内部リンク・FAQ
 CSS += _WFAQ_CSS
 CSS += _QT_CSS
 from hub_links import CSS as _HUB_CSS, compare_hub_html  # 2026-12-01 自動11番: 関連ガイド・紹介ページへの内部リンク
 CSS += _HUB_CSS
+from kw_answer import CSS as _KWA_CSS, answer_html as kw_answer_html  # 2026-12-01 自動22番: 狙い語の質問回答文と関連ページリンク
+CSS += _KWA_CSS
 
 
 def own_tools_html(slug):
@@ -288,7 +292,7 @@ def main():
         guide = next((g for g in _G if g["slug"] == t["slug"]), None)
         from guide_faq import breadcrumb as _bc  # 2026-12-01 自動4番: パンくず＋BreadcrumbList
         crumbs = _bc([("ホーム", "index.html"), (f"{t['title']}の比較", f"{t['slug']}.html")])
-        body = crumbs + "\n" + THEME.render(t=t, items=items, live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=own_tools_html(t["slug"]) + worry_html(t["slug"]) + compare_hub_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), end_pick=end_pick_html(t["slug"]), quick=quick_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), worry_sec=worry_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G), faq_sec=faq_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, not demo), updated=datetime.datetime.now().strftime("%Y/%m/%d"))
+        body = crumbs + "\n" + THEME.render(t=t, items=items, kw_answer=kw_answer_html(t["slug"], _G, {x["slug"] for x in CFG["themes"]}), live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)) + jump_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=own_tools_html(t["slug"]) + worry_html(t["slug"]) + compare_hub_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), end_pick=end_pick_html(t["slug"]) + end_item_html(t["slug"], items) + next_read_html(t["slug"]), quick=quick_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), early_table=early_table_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), worry_sec=worry_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G), faq_sec=faq_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, not demo), updated=datetime.datetime.now().strftime("%Y/%m/%d"))
         label = "人気ランキング" if not demo else "おすすめ比較"
         seo = t.get("seo") or {}  # 2026-11-30 自動103: 検索向けタイトル・説明文
         render(DOCS / f"{t['slug']}.html", f"{(seo.get('title') or '').replace('5選', f'{len(items)}選') or (t['title'] + ' ' + label)}｜{CFG['site_name']}", seo.get("desc") or t["lead"], body)
