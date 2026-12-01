@@ -235,10 +235,14 @@ from worry_faq import CSS as _WFAQ_CSS, worry_section, faq_section
 from quick_table import CSS as _QT_CSS, quick_html, jump_html, next_read_html, early_table_html, end_item_html  # 2026-12-01 自動24番: チェック表への案内・次に読む記事  # 2026-12-01 今日やること323行目: 選び方チェック表・比較早見表  # 2026-12-01 自動10番: 悩み語の見出し・内部リンク・FAQ
 CSS += _WFAQ_CSS
 CSS += _QT_CSS
+from guides import CONCL_CSS as _CONCL_CSS  # 2026-12-01 自動36番: ガイド冒頭の結論
+CSS += _CONCL_CSS
 from hub_links import CSS as _HUB_CSS, compare_hub_html  # 2026-12-01 自動11番: 関連ガイド・紹介ページへの内部リンク
 CSS += _HUB_CSS
 from kw_answer import CSS as _KWA_CSS, answer_html as kw_answer_html  # 2026-12-01 自動22番: 狙い語の質問回答文と関連ページリンク
 CSS += _KWA_CSS
+from page_toc import CSS as _TOC_CSS, add_toc  # 2026-12-01 自動29番: 冒頭の1行要約と目次リンク（季節5・人気5）
+CSS += _TOC_CSS
 
 
 def own_tools_html(slug):
@@ -293,6 +297,7 @@ def main():
         from guide_faq import breadcrumb as _bc  # 2026-12-01 自動4番: パンくず＋BreadcrumbList
         crumbs = _bc([("ホーム", "index.html"), (f"{t['title']}の比較", f"{t['slug']}.html")])
         body = crumbs + "\n" + THEME.render(t=t, items=items, kw_answer=kw_answer_html(t["slug"], _G, {x["slug"] for x in CFG["themes"]}), live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)) + jump_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=own_tools_html(t["slug"]) + worry_html(t["slug"]) + compare_hub_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), end_pick=end_pick_html(t["slug"]) + end_item_html(t["slug"], items) + next_read_html(t["slug"]), quick=quick_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), early_table=early_table_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), worry_sec=worry_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G), faq_sec=faq_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, not demo), updated=datetime.datetime.now().strftime("%Y/%m/%d"))
+        body = add_toc(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], body)
         label = "人気ランキング" if not demo else "おすすめ比較"
         seo = t.get("seo") or {}  # 2026-11-30 自動103: 検索向けタイトル・説明文
         render(DOCS / f"{t['slug']}.html", f"{(seo.get('title') or '').replace('5選', f'{len(items)}選') or (t['title'] + ' ' + label)}｜{CFG['site_name']}", seo.get("desc") or t["lead"], body)
