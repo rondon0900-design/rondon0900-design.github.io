@@ -116,11 +116,14 @@ THEME = Template("""<h1>{{ ((t.seo or {}).h1 or "")|replace("5選", "%d選" % it
 <a class="btn" href="{{ it.url }}" rel="sponsored noopener" target="_blank">楽天市場で今日の価格と還元ポイントを見る<small>広告</small></a>
 <a class="btn btn-amz" href="{{ it.amazon_url or it.url }}" rel="sponsored noopener" target="_blank">Amazonで今の価格・在庫を見る<small>広告</small></a>
 </div></div></div></li>{% endfor %}</ol>
+{{ quick }}
 <div class="buy-check"><h2>{{ (t.seo or {}).kw or t.title }}を買う前の4つのチェック</h2><ul><li>サイズ・容量が使う場所や人数に合っているか</li><li>送料をふくめた合計金額</li><li>ポイント還元やクーポンの有無（楽天市場はショップごとに変わります）</li><li>新しいレビューの評価</li></ul></div>
+{{ worry_sec }}
 {% if related %}<div class="related"><h2>{{ (t.seo or {}).kw or t.title }}とあわせて比べたい</h2><p>このページと一緒に見られることが多い、近いテーマの比較です。買い足しやまとめ買いの前に、こちらも今の価格を見くらべてみてください。</p><ul>{% for r in related %}<li><a href="{{ r.slug }}.html">{{ r.title }}のおすすめ比較を見る</a><span>{{ r.lead }}</span></li>{% endfor %}</ul></div>{% endif %}
 {{ picks_html }}
 {{ own_tools }}
 {% if live %}<p class="note">※楽天市場のレビュー件数の多い順に、商品検索APIで取得した情報を掲載しています（{{ updated }}時点）。</p>{% else %}<p class="note">※編集部が選んだ候補です。順番は優劣を示すものではありません。価格・在庫・レビューは変動するため、リンク先の販売ページで最新情報をご確認ください。</p>{% endif %}
+{{ faq_sec }}
 {{ end_pick }}""")
 
 INDEX = Template("""<h1>{{ site }}</h1><p class="lead">{{ desc }}</p>
@@ -226,6 +229,12 @@ from summary_top import CSS as _SUM_CSS, summary_html  # 2026-12-01 自動47番:
 CSS += _SUM_CSS
 from worry_sheets import CSS as _WORRY_CSS, worry_html, END_CSS as _END_CSS, end_pick_html  # 2026-12-01 自動49番: この悩みにはこのシート
 CSS += _WORRY_CSS + _END_CSS  # 2026-12-01 自動52番: 記事末尾の悩み別おすすめ1商品ボタン
+from worry_faq import CSS as _WFAQ_CSS, worry_section, faq_section
+from quick_table import CSS as _QT_CSS, quick_html  # 2026-12-01 今日やること323行目: 選び方チェック表・比較早見表  # 2026-12-01 自動10番: 悩み語の見出し・内部リンク・FAQ
+CSS += _WFAQ_CSS
+CSS += _QT_CSS
+from hub_links import CSS as _HUB_CSS, compare_hub_html  # 2026-12-01 自動11番: 関連ガイド・紹介ページへの内部リンク
+CSS += _HUB_CSS
 
 
 def own_tools_html(slug):
@@ -279,7 +288,7 @@ def main():
         guide = next((g for g in _G if g["slug"] == t["slug"]), None)
         from guide_faq import breadcrumb as _bc  # 2026-12-01 自動4番: パンくず＋BreadcrumbList
         crumbs = _bc([("ホーム", "index.html"), (f"{t['title']}の比較", f"{t['slug']}.html")])
-        body = crumbs + "\n" + THEME.render(t=t, items=items, live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=own_tools_html(t["slug"]) + worry_html(t["slug"]), end_pick=end_pick_html(t["slug"]), updated=datetime.datetime.now().strftime("%Y/%m/%d"))
+        body = crumbs + "\n" + THEME.render(t=t, items=items, live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=own_tools_html(t["slug"]) + worry_html(t["slug"]) + compare_hub_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), end_pick=end_pick_html(t["slug"]), quick=quick_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), worry_sec=worry_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G), faq_sec=faq_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, not demo), updated=datetime.datetime.now().strftime("%Y/%m/%d"))
         label = "人気ランキング" if not demo else "おすすめ比較"
         seo = t.get("seo") or {}  # 2026-11-30 自動103: 検索向けタイトル・説明文
         render(DOCS / f"{t['slug']}.html", f"{(seo.get('title') or '').replace('5選', f'{len(items)}選') or (t['title'] + ' ' + label)}｜{CFG['site_name']}", seo.get("desc") or t["lead"], body)
