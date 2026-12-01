@@ -64,7 +64,4 @@ h2.rel-h{font-size:1rem;margin:18px 0 6px}
 .item-pages ul{list-style:none;padding:0}
 .item-pages li{margin:0 0 12px}
 .item-pages li a.btn{margin-top:4px;display:inline-block}
-
-.demo-gif{margin:12px 0;max-width:720px}.demo-gif img{width:100%;height:auto;border:1px solid #d9dde3;border-radius:8px}.demo-gif figcaption{font-size:.8rem;color:#666;margin-top:4px}
-.gif-buy .demo-gif{margin:10px 0}.gif-buy .buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.gif-buy .buy-btn{display:inline-block;background:#e8590c;color:#fff;font-weight:700;padding:10px 18px;border-radius:8px;text-decoration:none}.gif-buy .buy-btn:hover{background:#c94a06}
 .sheet-banner{border:2px solid #f28c28;background:#fff8f0;margin:12px 0 20px;padding:12px 16px}.sheet-banner .buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
