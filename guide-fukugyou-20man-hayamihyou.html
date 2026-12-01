@@ -5,6 +5,8 @@
 <!-- 11/30 LINE#325「全部やって」: 解析タグはBOOTHと同じ測定ID -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SBSFC85H83"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SBSFC85H83');</script>
+<!-- 12/01 自動42番: BOOTHへのリンクのクリックを utm 別に数える（GA4 イベント booth_click） -->
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="booth.pm"]');if(!a)return;try{var u=new URL(a.href),q=u.searchParams;gtag('event','booth_click',{link_url:u.origin+u.pathname,utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
 <!-- SEKAI_SEO_START -->
 <link rel="canonical" href="https://rondon0900-design.github.io/guide-fukugyou-20man-hayamihyou.html">
 <meta property="og:title" content="副業20万円ルール早見表｜確定申告が要るケース・住民税の申告・所得の計算【2026年分・2027年提出】｜暮らしの人気モノ図鑑">
@@ -27,7 +29,7 @@
 </head><body>
 <header><a href="index.html" class="logo">暮らしの人気モノ図鑑</a></header>
 <main>
-<p class="pr">【PR・広告表記】Amazonのアソシエイトとして、暮らしの人気モノ図鑑は適格販売により収入を得ています。また、本ページはプロモーション（アフィリエイト広告）を含みます。価格・在庫は更新時点（2026/12/01 14:05）の情報です。</p>
+<p class="pr">【PR・広告表記】Amazonのアソシエイトとして、暮らしの人気モノ図鑑は適格販売により収入を得ています。また、本ページはプロモーション（アフィリエイト広告）を含みます。価格・在庫は更新時点（2026/12/01 14:16）の情報です。</p>
 <nav class="breadcrumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a> <span class="sep">›</span> <a href="furusato.html">ふるさと納税 返礼品の比較</a> <span class="sep">›</span> <span aria-current="page">副業20万円ルール早見表</span></nav>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://rondon0900-design.github.io/"},{"@type":"ListItem","position":2,"name":"ふるさと納税 返礼品の比較","item":"https://rondon0900-design.github.io/furusato.html"},{"@type":"ListItem","position":3,"name":"副業20万円ルール早見表","item":"https://rondon0900-design.github.io/guide-fukugyou-20man-hayamihyou.html"}]}</script>
 <h1>副業20万円ルール早見表｜確定申告と住民税の申告が要るかをケース別に確認</h1>
@@ -45,7 +47,7 @@
 <p>20万円かどうかは、副業の売上（収入）ではなく、売上から必要経費を引いた「所得」で判定します。</p>
 <p>計算例（数字は仮のもの）：売上が30万円で経費が12万円なら、所得は18万円で20万円以下です。売上が25万円で経費が3万円なら、所得は22万円で20万円を超えます。売上が同じくらいでも、経費の記録があるかどうかで結果が変わります。</p>
 <p>副業が2つ以上あるときは、ブログの広告収入、ハンドメイド作品の販売、クラウドソーシングの報酬など、給与・退職所得以外の所得を合計して判定します。なお、使わなくなった自分の服や家具などの生活用品をフリマアプリで売った分は、原則として所得税がかかりません。</p>
-<div class="card own mid-pick"><b>副業の所得（売上－経費）を月ごとに出す収支シート（このサイトの運営者が作った商品）</b><p>作業時間・売上・経費を入れると、利益と実質時給が出るExcelのテンプレートです。完全版は8シートで、案件別の時給・月次まとめ・来月予測・確定申告の準備のシートつき。20万円のラインに届きそうかを、月ごとの合計で確かめられます。1シートだけの無料お試し版もこのページの下からダウンロードできます。</p><p><a href="https://minatoku8.booth.pm/items/9234108?utm_source=github_pages&amp;utm_medium=web&amp;utm_campaign=guide_fukugyou-20man-hayamihyou&amp;utm_content=mid_9234108" target="_blank" rel="noopener">→ 副業の時給が見える収支シート（BOOTH・980円）を見る</a></p></div>
+<div class="card own mid-pick gif-buy"><b>副業の時給が見える収支シート（このサイトの運営者が作った商品・Excel）</b><p>20万円のラインに届きそうかは、売上ではなく所得（売上－経費）の合計で決まります。作業時間・売上・経費を入れると、利益と実質時給が自動で出ます。完全版は8シートで、案件別の時給・月次まとめ・来月予測・確定申告の準備のシートつきです。</p><figure class="demo-gif"><img src="demo/fukugyo-jikyu-demo.gif" alt="収支シートに作業時間・売上・経費を入れると、利益と実質時給が自動で出るようす（入力例・15秒）" width="720" height="405" loading="lazy"><figcaption>入力から実質時給が出るまで（15秒・数字は入力例）</figcaption></figure><p class="buy"><a class="buy-btn" href="https://minatoku8.booth.pm/items/9234108?utm_source=github_pages&amp;utm_medium=web&amp;utm_campaign=guide_fukugyou-20man-hayamihyou&amp;utm_content=gifbox_9234108" target="_blank" rel="noopener">BOOTHで収支シートを見る（980円）</a><a href="free-fukugyo-jikyu.html">先に無料お試し版（1シート）を使う</a></p></div>
 <h2 id="step-4">20万円以下でも申告したほうがよい場合</h2>
 <p>医療費控除やふるさと納税などで確定申告をするときは、20万円以下の副業の所得も申告書に書く必要があります。「20万円以下だから書かなくてよい」とはなりません。</p>
 <p>副業の報酬から所得税が源泉徴収（天引き）されている場合は、確定申告をすると、払いすぎた税金が戻ることがあります。支払調書や取引先の明細で、天引きされた金額を確かめておきましょう。</p>
