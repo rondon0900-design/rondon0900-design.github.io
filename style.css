@@ -70,6 +70,10 @@ h2.rel-h{font-size:1rem;margin:18px 0 6px}
 .quick-table th,.quick-table td{border:1px solid #e3e3e3;padding:8px;text-align:left;vertical-align:top}
 .early-table{margin:12px 0 16px}.early-table h2{font-size:1.05rem;margin:0 0 4px}.early-table p{font-size:.85rem;color:#444;margin:0 0 6px}
 .qt-early{min-width:0}.qt-early td[data-pos] a{margin:2px 0}.quick-table .qt-amz{background:#ff9900;color:#111}
+.pick3{background:#fff;border:1px solid #f0c9a0;border-radius:10px;padding:12px 16px;margin:12px 0}.pick3 h2{font-size:1.05rem;margin:0 0 6px}
+.pick3 ol{margin:0;padding-left:1.4em}.pick3 li{padding:4px 0;font-size:.9rem;line-height:1.6}.pick3 li b{display:block;color:#b12704}.pick3 li span{color:#333}
+.pick3-go{margin:8px 0 0;font-size:.88rem}.pick3-go a{font-weight:700;color:#0b57d0}
+.qt-early .qt-btn{padding:8px 12px;font-size:.85rem;min-height:20px}
 .quick-table thead th{background:#f3f3f3}.quick-table .qt-btn{display:inline-block;background:#bf0000;color:#fff;border-radius:14px;padding:4px 10px;font-size:.8rem;text-decoration:none;white-space:nowrap}
 .concl{border:2px solid #1a73e8;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f5f9ff}.concl h2{font-size:1rem;margin:0 0 6px}.concl ol{margin:0;padding-left:1.3em}.concl li{margin:4px 0}.concl .go{margin:8px 0 0;font-weight:700}
 .rel-guides{background:#fff;border:1px solid #e1e4e8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.9rem}
