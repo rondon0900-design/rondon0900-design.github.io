@@ -64,6 +64,9 @@ h2.rel-h{font-size:1rem;margin:18px 0 6px}
 .quick-check ul{list-style:none;margin:0;padding:0}.quick-check li{padding:6px 0;border-bottom:1px dashed #dde5f0}
 .quick-check li:last-child{border-bottom:none}.quick-check label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
 .quick-table-wrap{overflow-x:auto;margin:16px 0}.quick-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+.season-jump{background:#fffbe6;border:1px solid #f0dc8c;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.9rem}.season-jump a{font-weight:700;color:#0b57d0}
+.next-read{background:#fff;border:1px solid #e1e4e8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.9rem}.next-read h2{font-size:1rem;margin:0 0 4px}.next-read p{margin:4px 0 8px;color:#555;font-size:.85rem}
+.next-read ol{margin:0;padding-left:1.4em}.next-read li{padding:4px 0}.next-read a{font-weight:700;color:#0b57d0}.next-read span{display:block;font-size:.8rem;color:#666}
 .quick-table th,.quick-table td{border:1px solid #e3e3e3;padding:8px;text-align:left;vertical-align:top}
 .quick-table thead th{background:#f3f3f3}.quick-table .qt-btn{display:inline-block;background:#bf0000;color:#fff;border-radius:14px;padding:4px 10px;font-size:.8rem;text-decoration:none;white-space:nowrap}
 
