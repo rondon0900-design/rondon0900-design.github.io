@@ -41,3 +41,11 @@ h2.rel-h{font-size:1rem;margin:18px 0 6px}
 .free-cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .btn.btn-free{background:#2f5d8a}
 .table-scroll{overflow-x:auto}
+
+.item-hero{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin:12px 0 18px}
+.item-hero img{width:280px;max-width:100%;height:auto;border-radius:8px;border:1px solid #e3e6ea}
+.item-hero .item-buy{flex:1;min-width:240px}
+.item-hero .price-big{font-size:1.4rem;font-weight:700;margin:4px 0 10px}
+.item-pages ul{list-style:none;padding:0}
+.item-pages li{margin:0 0 12px}
+.item-pages li a.btn{margin-top:4px;display:inline-block}
