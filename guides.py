@@ -237,7 +237,7 @@ GUIDES = [
             "text": "寄附した日・自治体・金額を1行ずつ書くと、合計・自治体の数・ワンストップ特例が使えるか（5自治体以内か）・申請書の1月10日の締切までの日数が自動で表示されるExcel・Googleスプレッドシートの表です。上限額そのものは計算しません。",
         },
         "rakuten_links": [
-            ("楽天ふるさと納税のトップを見る", "https://www.rakuten.co.jp/furusato/", "自治体・返礼品のジャンル・寄附額から探せます"),
+            ("楽天ふるさと納税のトップを見る", "https://event.rakuten.co.jp/furusato/", "自治体・返礼品のジャンル・寄附額から探せます"),
             ("「ふるさと納税 すぐ届く」で探す", "search:ふるさと納税 すぐ届く", "発送までの日数が短い返礼品を探すときに"),
             ("「ふるさと納税 小分け 冷凍」で探す", "search:ふるさと納税 小分け 冷凍", "冷凍庫の空きが少ないときに"),
             ("「ふるさと納税 日用品」で探す", "search:ふるさと納税 日用品", "トイレットペーパーなど常温で保管できるもの"),
@@ -316,7 +316,7 @@ GUIDES = [
     {
         "slug": "protein",
         "title": "プロテインの選び方｜種類・味・1杯あたりの価格で選ぶ",
-        "desc": "ホエイ・ソイなどプロテインの種類の違い、続けやすい味と溶けやすさ、1杯あたりの価格の比べ方をまとめました。",
+        "desc": "ホエイ・ソイなどプロテインの種類の違い、続けやすい味と溶けやすさ、1杯あたりの価格の比べ方をまとめました。はじめて買う人が量と味で失敗しにくい選び方です。",
         "related": "protein",
         "sections": [
             ("種類の違い", [
@@ -660,7 +660,7 @@ GUIDES = [
         "related": "gaming-chair",
         "own_product": {
             "id": "9179621", "name": "副業かんたん帳簿【完全版】", "price": 600, "heading": "副業の売上と経費をまとめる帳簿",
-            "text": "勘定科目ごとの集計と家事按分に対応した、確定申告の準備に使える副業の帳簿です（Excel・Googleスプレッドシート）。まず試したい場合は、売上と経費を入れるだけで月ごとに集計できる無料版もあります。",
+            "text": "売上と経費を1行ずつ書くと、科目別・月別の合計と1年の所得が出る、確定申告の準備に使える副業の帳簿です（Excel・Googleスプレッドシート）。まず試したい場合は、売上と経費を入れるだけで月ごとに集計できる無料版もあります。",
         },
         "sections": [
             ("まず申告が必要かを確認する", [
@@ -724,7 +724,7 @@ GUIDES = [
         "related": "furusato",
         "own_product": {
             "id": "9179621", "name": "副業かんたん帳簿【完全版】", "price": 600, "heading": "1年分の売上と経費をまとめる帳簿",
-            "text": "勘定科目ごとの集計と家事按分に対応した、確定申告の準備に使える副業の帳簿です（Excel・Googleスプレッドシート）。まずは売上と経費を入れるだけで月ごとに集計できる無料版（副業かんたん帳簿【無料版】）で試すこともできます。",
+            "text": "売上と経費を1行ずつ書くと、科目別・月別の合計と1年の所得が出る、確定申告の準備に使える副業の帳簿です（Excel・Googleスプレッドシート）。まずは売上と経費を入れるだけで月ごとに集計できる無料版（副業かんたん帳簿【無料版】）で試すこともできます。",
         },
         "sections": [
             ("全体の日程（2026年分の確定申告）", [
@@ -891,6 +891,45 @@ GUIDES = [
             ]),
         ],
     },
+    # 2026-12-10 今日やること5242: 「12月から始める準備チェック」。カレンダー（時期順）と重ならないよう、チェック項目の形で書く。
+    # BOOTH閲覧上位3商品（GA4 12/3-12/9: 9234108・9258921・9258948）へPR表記つきで案内する。金額・受付日は国税庁の発表で確認と書く。
+    {
+        "slug": "fukugyou-kakutei-12gatsu-check",
+        "title": "副業の確定申告 12月から始める準備チェック（2026年分）｜年内に確かめる12項目",
+        "desc": "2026年分の副業の確定申告に向けて、12月のうちに確かめておきたいことをチェックリストにしました。売上履歴の保存、経費の領収書、家事按分、12月納品・1月入金の扱い、マイナンバーカードの暗証番号まで、年内に1つずつ印をつけて進められます。",
+        "related": "furusato",
+        "sections": [
+            ("このチェックの使い方", [
+                "2026年1月1日から12月31日までの副業の所得は、2027年に確定申告します。受付は例年2月16日ごろから3月15日ごろまでです。正確な期間は国税庁の発表で確認してください。",
+                "申告書を作るのは2月でも、材料を集められるのは12月のうちだけ、というものがあります。下のチェック項目は、年内に確かめておくと2月の作業が軽くなるものだけを集めました。月ごとの流れを知りたい人は、副業の確定申告カレンダーのガイドもあわせて読んでください。",
+            ]),
+            ("売上のチェック", [
+                "副業の売上が入るサービス（販売サイト・クラウドソーシング・広告サービスなど）を全部書き出したか。1つ忘れると、その分の売上が申告から抜けてしまいます。",
+                "各サービスの1月からの売上履歴を、CSVやPDFで保存したか。サービスによっては古い明細が見られなくなることがあります。",
+                "12月に納品して入金が1月になる仕事を、2026年分の売上として記録したか。売上は原則として、入金の日ではなく、商品を引き渡したり仕事を終えたりした日の年の分になります。",
+                "報酬から所得税が天引きされている取引先があるか、明細で確かめたか。天引きされた金額は申告書に書く欄があります。",
+            ]),
+            ("経費のチェック", [
+                "副業に使った支払いを、銀行口座・クレジットカード・電子マネー・ネット通販の履歴から拾い出したか。",
+                "レシートや領収書を月ごとに分けて保管しているか。なくしたものは、カードの明細などを代わりの記録として残しておきます。",
+                "自宅で作業している人は、家賃・電気代・通信費のうち副業に使った割合（家事按分）を、作業時間や部屋の広さなど説明できる根拠で決めたか。",
+                "年内に買う予定の仕事道具があるなら、副業に使うものかどうかを買う前に確かめたか。年をまたぐと、2027年分の経費になります。",
+            ]),
+            ("書類と道具のチェック", [
+                "1月に勤務先から源泉徴収票を受け取る予定を確かめたか。会社員の副業の申告では、給与の金額もいっしょに書きます。",
+                "e-Taxで出すなら、マイナンバーカードの有効期限と暗証番号を確かめたか。暗証番号を忘れた場合は市区町村の窓口で再設定の手続きが要ります。",
+                "医療費控除やふるさと納税（確定申告をするとワンストップ特例は使えません）も一緒に申告するなら、領収書や受領証明書を1か所にまとめたか。",
+                "副業の所得（売上－経費）が20万円を超えるかを、12月時点の合計で一度出してみたか。会社員は、これで所得税の確定申告が要るかの目安がわかります。",
+            ]),
+            ("12月31日に終えること", [
+                "12月31日に1年分の売上と経費を締め、合計を出します。ここまで終わっていれば、1月以降は源泉徴収票を待って申告書に写すだけになります。",
+                "2027年から青色申告にしたい人は、「青色申告承認申請書」の期限（原則として2027年3月15日）を手帳に書いておきます。",
+            ]),
+            ("まとめ", [
+                "売上は全サービスの履歴を保存して12月納品分まで入れる、経費は明細から拾って家事按分の割合を決める、書類はマイナンバーカードの暗証番号と控除の領収書まで確かめる。12月のうちにこのチェックを終えておけば、2026年分の確定申告は2月に落ち着いて出せます。金額や期限は年ごとに変わることがあるので、最終的には国税庁の案内で確認してください。",
+            ]),
+        ],
+    },
     # 2026-12-01 今日やること自動36番: 「年末調整と確定申告の違い」。収支シート（9234108）の購入ボタンと関連3本（年末調整の書類・20万円早見表・日程）。
     # 国税庁の案内にある一般的な決まりだけを書き、年ごとに変わる控除額の数字は書かない。受付期間は「見込み」と書く。
     {
@@ -937,11 +976,136 @@ GUIDES = [
             ]),
         ],
     },
+    # 2026-12-01 今日やること自動48番: 「年末年始のお金の手続き」。12月〜1月に締切がくるお金の手続きを時期順にまとめる。
+    # 家計カレンダー（9209854）の購入ボタン。国税庁・自治体・金融機関の一般的な決まりだけを書き、年ごとに変わる金額や営業日は「確認してください」とする。
+    {
+        "slug": "nenmatsu-okane-tetsuzuki",
+        "title": "年末年始のお金の手続き｜12月31日までにやること・休み中の引き落とし・1月の締切",
+        "desc": "年末年始に締切がくるお金の手続きを、12月31日までにやること、銀行が休みの間の引き落としと振込、1月に締切がくる手続きの順にまとめました。ふるさと納税・年末調整・医療費の領収書・副業の帳簿の締めまで一つずつ確認できます。",
+        "related": "furusato",
+        "own_product": {
+            "id": "9209854", "name": "2027年 家計カレンダー", "price": 200, "heading": "1年の決まった時期の支出を月ごとに書き出す家計カレンダー",
+            "text": "税金・保険・行事など、決まった時期に出ていくお金を書くと、月と年の合計が自動で出るExcel・Googleスプレッドシートの表です。年末年始の手続きで確かめた引き落とし日や納付の時期を書き込んでおくと、2027年のお金の予定が一目でわかります。",
+        },
+        "sections": [
+            ("年末年始のお金の手続きは「締切の順」に並べる", [
+                "年末年始は、ふるさと納税の寄附、年末調整の書類、医療費の領収書の整理、副業の帳簿の締めなど、お金の手続きが重なる時期です。12月31日までに済ませるもの、銀行が休みになる年末年始に気をつけるもの、1月に締切がくるものの3つに分けると、もれなく進められます。",
+                "下の見出しを上から順に確かめていけば、そのままやることリストとして使えます。期限や金額は年によって変わることがあるので、最終的には国税庁・自治体・利用している金融機関の案内で確認してください。",
+            ]),
+            ("12月31日までに済ませたいこと", [
+                "ふるさと納税は、1月1日から12月31日までに寄附した分がその年の分になります。決済が年内に終わっている必要があるので、支払い方法ごとの受付終了の時刻を、ふるさと納税サイトや自治体の案内で確認しておきましょう。",
+                "会社員は、勤務先に出す年末調整の書類（扶養控除等申告書・保険料控除申告書と、生命保険料・地震保険料などの控除証明書）を、勤務先が決めた期限までに出します。出し忘れた控除証明書がないか、12月のうちに見直しておきます。",
+                "医療費控除を受けるかもしれない人は、1年分の病院や薬局の領収書を集め、家族ごと・病院ごとに合計しておきます。副業をしている人は、12月31日で帳簿を締めて、1年分の売上と経費の合計を出します。",
+            ]),
+            ("銀行が休みの間の引き落としと振込", [
+                "多くの銀行は、12月31日から1月3日まで窓口の営業を休みます。休み中に引き落とし日が来る家賃・カード代金・公共料金などは、翌営業日に引き落とされることが多いので、口座の残高を年内に多めにしておくと安心です。",
+                "振込は、休み中に手続きしても、相手の口座に入るのが翌営業日になることがあります。年内に届けたい支払いは、利用している銀行の年末の受付時間を確認して、早めに済ませましょう。ATMやネットバンキングの使える時間と手数料も、年末年始は変わることがあるので確かめておきます。",
+                "お年玉を新しいお札で用意したい人は、銀行の窓口や両替機が使える年内のうちに両替しておきます。両替の手数料や枚数の決まりは銀行ごとに違うので、事前に確認してください。",
+            ]),
+            ("1月に締切がくる手続き", [
+                "ふるさと納税でワンストップ特例を使う人は、寄附した翌年の1月10日までに、寄附した自治体ごとに申請書が届く必要があります。年末に寄附した分は、申請書を早めに送りましょう。",
+                "1月には、勤務先から源泉徴収票を受け取ります。確定申告をする人は、源泉徴収票・医療費の明細・ふるさと納税の受領証明書などを1か所にまとめておきます。還付を受けるための申告（還付申告）は、1月から提出できます。",
+            ]),
+            ("2月から3月の確定申告につなげる", [
+                "2026年分の確定申告の受付は、2027年2月16日（火）から3月15日（月）までになる見込みです。正確な期間は国税庁の発表で確認してください。12月から1月にそろえた書類と帳簿の合計があれば、申告書づくりはぐっと楽になります。",
+                "副業の所得が20万円を超える会社員、医療費控除を受ける人、ふるさと納税で6自治体以上に寄附した人やワンストップ特例の申請が間に合わなかった人は、確定申告が必要です。自分が対象になるかは、国税庁の「確定申告が必要な方」の案内で確認してください。",
+            ]),
+            ("まとめ", [
+                "12月31日までにふるさと納税の決済、年末調整の書類、医療費の領収書の整理、副業の帳簿の締めを済ませ、年末年始は銀行の休みに合わせて残高と振込を早めに用意し、1月10日までにワンストップ特例の申請書を届け、1月に源泉徴収票を受け取って確定申告の準備を始める。この順番で進めると、年末年始のお金の手続きで慌てずに済みます。ふるさと納税の締切、年末調整の書類、確定申告の日程は、それぞれのガイドも参考にしてください。",
+            ]),
+        ],
+    },
+    # 2026-12-07 自作番: GA4（11/09〜12/06）で表示が多かった「年末年始のお金の手続き」の関連記事
+    {
+        "slug": "furusato-onestop",
+        "title": "ふるさと納税ワンストップ特例の申請ガイド｜1月10日必着・書類・オンライン申請・使えない人",
+        "desc": "ふるさと納税のワンストップ特例を使える人の条件、申請書と本人確認書類のそろえ方、郵送とオンライン申請の違い、1月10日の締切に間に合わないときや確定申告をするときの扱いを順番にまとめました。",
+        "related": "furusato",
+        "own_product": {
+            "id": "9209858", "name": "ふるさと納税 寄附管理表2026", "price": 300, "heading": "申請書を出した自治体に印をつける表",
+            "text": "寄附した日・自治体・金額を1行ずつ書くと、合計・自治体の数・ワンストップ特例が使えるか（5自治体以内か）・申請書の1月10日の締切までの日数が自動で表示されるExcel・Googleスプレッドシートの表です。上限額そのものは計算しません。",
+        },
+        "sections": [
+            ("ワンストップ特例は「確定申告をしない人」のための手続き", [
+                "ワンストップ特例は、ふるさと納税をした人が確定申告をしなくても、寄附金の控除を受けられるしくみです。寄附した自治体に申請書を出すと、自治体どうしで連絡が行き、翌年度の住民税から控除されます。",
+                "使えるのは、もともと確定申告をする必要がない会社員などで、その年に寄附した自治体が5つ以内の人です。同じ自治体に何回寄附しても、数えるのは1自治体です。",
+            ]),
+            ("使えない人・使っても無効になる人", [
+                "寄附した自治体が6つ以上になった人は、ワンストップ特例は使えません。確定申告でふるさと納税の分も申告します。",
+                "副業の所得が20万円を超える人、医療費控除を受ける人、住宅ローン控除の1年目の人など、確定申告をする人は、ワンストップ特例の申請を出していても無効になります。その場合は、確定申告の寄附金控除にふるさと納税の分をすべて書き込みます。書き忘れると控除が受けられないので注意しましょう。",
+            ]),
+            ("申請書と本人確認書類のそろえ方", [
+                "申請書（寄附金税額控除に係る申告特例申請書）は、寄附した自治体から届くほか、ふるさと納税サイトや総務省のページからも印刷できます。寄附した自治体ごと、寄附1回ごとに1枚ずつ出します。",
+                "一緒に出すのは、マイナンバーと本人であることがわかる書類の写しです。マイナンバーカードがあれば表と裏の写し、ない場合は通知カードやマイナンバー入りの住民票の写しと、運転免許証などの写しを組み合わせます。必要な書類の組み合わせは自治体の案内で確認してください。",
+                "申請書を出した後に、引っ越しや結婚で住所や名前が変わったときは、「申告特例申請事項変更届出書」を、同じく1月10日までに寄附した自治体へ出します。",
+            ]),
+            ("郵送とオンライン申請", [
+                "郵送の場合は、寄附した翌年の1月10日に自治体へ届いている必要があります（必着）。年末年始は郵便の配達に時間がかかるので、12月に寄附した分も年内に投函しておくと安心です。",
+                "自治体やふるさと納税サイトによっては、マイナンバーカードとスマートフォンでオンライン申請ができます。郵送より早く手続きでき、書類の写しも要りません。使えるかどうかは、寄附した自治体やサイトの案内で確認してください。",
+            ]),
+            ("1月10日に間に合わなかったとき", [
+                "締切を過ぎた申請書は受け付けてもらえないことがあります。その場合でも、確定申告をすれば寄附金控除を受けられます。2026年分の確定申告の受付は、2027年2月16日（火）から3月15日（月）までになる見込みです。正確な期間は国税庁の発表で確認してください。",
+                "確定申告では、自治体から届く「寄附金受領証明書」や、ふるさと納税サイトが出す寄附の明細書を使います。年明けまでなくさないように、1か所にまとめて保管しておきましょう。",
+            ]),
+            ("まとめ", [
+                "確定申告をしない人で寄附先が5自治体以内ならワンストップ特例が使える。寄附1回ごとに申請書とマイナンバー・本人確認書類の写しをそろえ、1月10日必着で送るか、オンラインで申請する。確定申告をすることになったら、ふるさと納税の分も申告に書き込む。この順番で確かめれば、控除のもれを防げます。年末の締切や、ほかのお金の手続きは、関連ガイドも参考にしてください。",
+            ]),
+        ],
+    },
+    # 2026-12-09 朝2番: 12月の検索需要「副業の経費で落ちるPC周辺機器・時短ガジェットと確定申告の注意点」
+    {
+        "slug": "fukugyou-keihi-pc-shuhen",
+        "title": "副業の経費で落ちるPC周辺機器・時短ガジェット｜10万円・30万円の境目と確定申告の注意点",
+        "desc": "副業で使うキーボード・マウス・モニター・Webカメラ・USBハブなどのPC周辺機器や時短ガジェットは、経費にできるのか。10万円未満・30万円未満の考え方、家事按分、領収書の残し方、雑所得と事業所得の違いまで、買う前と申告の前に確認したい点をまとめました。",
+        "related": "gaming-chair",
+        "rakuten_heading": "楽天市場で作業まわりの道具を探す",
+        "rakuten_note": "価格・在庫・お届け時期は、リンク先の各商品ページで最新の情報を確認してください。経費にできるかは使い方で変わります。",
+        "rakuten_links": [
+            ("「ワイヤレスキーボード」で探す", "search:ワイヤレスキーボード", "打ちやすさが作業の速さにつながります"),
+            ("「ワイヤレスマウス 静音」で探す", "search:ワイヤレスマウス 静音", "手首の負担を減らしたいときに"),
+            ("「USBハブ Type-C」で探す", "search:USBハブ Type-C", "ノートPCに周辺機器をまとめてつなぐときに"),
+            ("「Webカメラ フルHD」で探す", "search:Webカメラ フルHD", "オンライン打ち合わせの多い副業に"),
+            ("「モニターアーム」で探す", "search:モニターアーム", "机を広く使い、姿勢を整えたいときに"),
+            ("「ケーブル 収納 ボックス」で探す", "search:ケーブル 収納 ボックス", "作業スペースを片づけて時短に"),
+        ],
+        "sections": [
+            ("経費になるのは「副業の仕事に使った分」", [
+                "副業の収入から差し引ける経費は、その収入を得るために必要だった費用です。副業の作業で使うキーボード・マウス・モニター・Webカメラ・USBハブなどのPC周辺機器や、作業を早くするための道具は、仕事で使うなら経費にできる可能性があります。",
+                "反対に、ふだんの生活や趣味にしか使わないものは経費になりません。買う理由と使い道を、あとで説明できるようにしておくことが大切です。最終的な判断は、国税庁の案内や税務署、税理士などに確認してください。",
+            ]),
+            ("金額で変わる3つの扱い（10万円・20万円・30万円）", [
+                "1つあたりの金額（取得価額）が10万円未満なら、使い始めた年に全額を必要経費にできるのが一般的です。キーボードやマウス、USBハブ、Webカメラ、多くのモニターはこの枠に入ります。",
+                "10万円以上になると、ふつうは購入した年に全額ではなく、使える年数（耐用年数）に分けて少しずつ経費にする減価償却になります。10万円以上20万円未満のものは、3年で均等に経費にする一括償却資産という方法を選べる場合があります。",
+                "青色申告をしている場合は、30万円未満のものを年間の上限つきで全額経費にできる特例があります。この特例には期限や条件があるため、その年に使えるかは国税庁の案内で確認してください。",
+                "セット商品は、一つ一つが別々に使えるかどうかで数え方が変わることがあります。10万円の前後で迷うときは、購入前に確認しておきましょう。",
+            ]),
+            ("自宅とかねる道具は「家事按分」", [
+                "副業にも私生活にも使うパソコンやインターネット回線、スマートフォンなどは、仕事で使った割合だけを経費にします。これを家事按分といいます。",
+                "割合は、使う時間や使う面積など、説明できる基準で決めます。たとえば、1日のうち副業で使う時間の割合を記録しておくと、あとで根拠を示しやすくなります。自分に都合よく大きな割合にすると、税務署から質問されたときに困ります。",
+            ]),
+            ("時短ガジェットを選ぶときの考え方", [
+                "経費になるから買う、ではなく、作業時間が減る・疲れにくくなるから買う、という順番で考えると失敗しにくくなります。経費にできても、お金が出ていくことに変わりはありません。",
+                "たとえば、打ち間違いが多いならキーボード、画面を何度も切り替えるならモニターやモニターアーム、周辺機器をつなぎ替えるのが面倒ならUSBハブ、というように、困っていることから選びます。机の上を片づけるケーブル収納なども、作業を始めるまでの時間を短くします。",
+                "副業の時給が見える収支シートで、作業時間と売上を記録しておくと、道具を買ったあとで本当に時短になったかを確かめられます。",
+            ]),
+            ("確定申告で気をつけること", [
+                "給与をもらっている会社員は、副業の所得（売上から必要経費を引いた金額）が年間20万円を超えると、原則として所得税の確定申告が必要です。20万円以下でも、住民税の申告は別に必要になることがあります。",
+                "副業が雑所得になるか事業所得になるかで、使える制度が変わります。たとえば、雑所得では赤字を給与など他の所得と合わせて計算（損益通算）できません。青色申告の特別控除や30万円未満の特例も、事業所得などで青色申告をしている場合の話です。どちらにあたるかは、国税庁の案内で確認してください。",
+                "領収書やレシート、ネットで買った場合の購入履歴（注文確認メールや納品書）は、月ごとに分けて保管します。いつ・何を・いくらで買い、何に使ったかを帳簿に書いておくことが、経費を認めてもらう土台になります。保存する期間は申告の種類によって違うため、国税庁の案内で確認してください。",
+                "2026年分の確定申告の受付は、2027年2月16日（火）から3月15日（月）までになる見込みです。正確な期間は国税庁の発表で確認してください。",
+            ]),
+            ("まとめ", [
+                "副業の仕事に使うものだけを経費にし、1つ10万円未満かどうかで扱いを確かめ、自宅とかねるものは使った割合で分け、領収書と購入履歴を月ごとに残す。この4つを押さえておけば、年明けの確定申告で慌てずに済みます。道具は、時短になるかどうかを基準に選びましょう。",
+                "在宅で長く作業する人は、オフィスチェアの比較ページも参考にしてください。副業の確定申告の流れや20万円のラインは、関連ガイドで確認できます。",
+            ]),
+        ],
+    },
 ]
 
 
 # 2026-12-01 今日やること自動18番: テーマが近いガイドを手で選んだ関連リンク（末尾の「関連ガイド」に出す）。
 RELATED_GUIDES = {
+    "fukugyou-kakutei-12gatsu-check": ["fukugyou-kakutei-calendar", "fukugyou-20man-hayamihyou", "kakutei-shinkoku-fukugyou", "kakutei-shinkoku-2027-nittei"],
     "kashitsuki": ["ketsuro", "denki-dai", "ashimoto-danbou", "denki-mofu"],
     "denki-mofu": ["denki-dai", "ashimoto-danbou", "kashitsuki", "pillow"],
     "pillow": ["denki-mofu", "kashitsuki", "gaming-chair", "protein"],
@@ -960,13 +1124,14 @@ RELATED_GUIDES = {
     "oosouji": ["robot-cleaner", "ketsuro", "nenmatsu-junbi", "toilet-paper"],
     "rolling-stock": ["bousai-set", "mineral-water", "toilet-paper", "mobile-battery"],
     "toilet-paper": ["rolling-stock", "bousai-set", "mineral-water", "oosouji"],
-    "nenmatsu-junbi": ["oosouji", "osechi-gourmet", "nengajo", "furusato-shimekiri"],
+    "nenmatsu-junbi": ["nenmatsu-okane-tetsuzuki", "oosouji", "osechi-gourmet", "nengajo"],  # 自動48番で先頭に
     "ketsuro": ["kashitsuki", "oosouji", "denki-dai", "ashimoto-danbou"],
     "kisei-mochimono": ["mobile-battery", "nenmatsu-junbi", "oseibo", "suitopo"],
     "ashimoto-danbou": ["denki-dai", "denki-mofu", "gaming-chair", "ketsuro"],
     "oseibo": ["christmas-gift", "nengajo", "osechi-gourmet", "nenmatsu-junbi"],
     "nengajo": ["nenmatsu-junbi", "oseibo", "christmas-gift", "oosouji"],
     "nenmatsu-chousei": ["nenmatsu-kakutei-chigai", "iryouhi-koujo", "kakutei-shinkoku-2027-nittei", "kakutei-shinkoku-fukugyou"],
+    "fukugyou-keihi-pc-shuhen": ["kakutei-shinkoku-fukugyou", "fukugyou-20man-hayamihyou", "gaming-chair", "fukugyou-kakutei-calendar"],
     "kakutei-shinkoku-fukugyou": ["fukugyou-kakutei-calendar", "fukugyou-20man-hayamihyou", "kakutei-shinkoku-2027-nittei", "iryouhi-koujo"],
     "iryouhi-koujo": ["nenmatsu-chousei", "kakutei-shinkoku-2027-nittei", "furusato", "kakutei-shinkoku-fukugyou"],
     "kakutei-shinkoku-2027-nittei": ["fukugyou-kakutei-calendar", "kakutei-shinkoku-fukugyou", "iryouhi-koujo", "nenmatsu-chousei"],
@@ -976,6 +1141,10 @@ RELATED_GUIDES = {
     "fukugyou-kakutei-calendar": ["fukugyou-20man-hayamihyou", "kakutei-shinkoku-fukugyou", "kakutei-shinkoku-2027-nittei", "iryouhi-koujo"],
     # 自動36番: 関連3本（年末調整の書類・20万円早見表・全体の日程）＋医療費控除
     "nenmatsu-kakutei-chigai": ["nenmatsu-chousei", "fukugyou-20man-hayamihyou", "kakutei-shinkoku-2027-nittei", "iryouhi-koujo"],
+    # 自動48番: 年末年始のお金の手続き（ふるさと納税の締切・年末調整・確定申告の日程・年末年始の準備）
+    "nenmatsu-okane-tetsuzuki": ["furusato-onestop", "furusato-shimekiri", "nenmatsu-chousei", "kakutei-shinkoku-2027-nittei"],
+    # 12/07 自作番: ワンストップ特例（年末年始のお金の手続きの関連記事）
+    "furusato-onestop": ["nenmatsu-okane-tetsuzuki", "furusato-shimekiri", "furusato", "kakutei-shinkoku-2027-nittei"],
 }
 
 
@@ -998,7 +1167,7 @@ GUIDE_GROUPS = [
     ["bousai-set", "rolling-stock", "mineral-water", "toilet-paper", "mobile-battery", "suitopo", "protein"],
     ["nenmatsu-junbi", "oosouji", "robot-cleaner", "osechi-gourmet", "oseibo", "nengajo", "christmas-gift", "kisei-mochimono"],
     ["kakutei-shinkoku-fukugyou", "fukugyou-20man-hayamihyou", "fukugyou-kakutei-calendar", "kakutei-shinkoku-2027-nittei", "nenmatsu-chousei", "nenmatsu-kakutei-chigai",
-     "iryouhi-koujo", "nenmatsu-iryouhi-keisan", "furusato", "furusato-shimekiri"],
+     "iryouhi-koujo", "nenmatsu-iryouhi-keisan", "furusato", "furusato-shimekiri", "nenmatsu-okane-tetsuzuki", "furusato-onestop"],
 ]
 SHUSHI_PAGE = "free-fukugyo-jikyu.html"  # 副業の時給が見える収支シート（無料版と完全版の違い）
 
@@ -1040,12 +1209,14 @@ AMAZON_KW = {
     "gaming-chair": "オフィスチェア", "suitopo": "水筒", "mineral-water": "水 2L 箱",
     "ashimoto-danbou": "パネルヒーター 足元", "nengajo": "年賀状 ソフト",
     "nenmatsu-chousei": "書類 ファイルボックス", "kakutei-shinkoku-fukugyou": "確定申告 本",
-    "iryouhi-koujo": "領収書 ファイル", "furusato-shimekiri": "ふるさと納税",
+    "iryouhi-koujo": "領収書 ファイル", "furusato-shimekiri": "ふるさと納税", "furusato-onestop": "ふるさと納税",
     "kakutei-shinkoku-2027-nittei": "確定申告 2027",
     "nenmatsu-iryouhi-keisan": "医療費控除 本",
     "fukugyou-20man-hayamihyou": "副業 確定申告 本",
     "fukugyou-kakutei-calendar": "確定申告 副業 2027",
     "nenmatsu-kakutei-chigai": "年末調整 確定申告 本",
+    "nenmatsu-okane-tetsuzuki": "家計簿 2027",
+    "fukugyou-keihi-pc-shuhen": "ワイヤレスキーボード",
 }
 
 
@@ -1076,13 +1247,14 @@ GUIDE_OWN_TOOLS = {
     "fukugyou-20man-hayamihyou": "9179666",                                      # 副業かんたん帳簿【無料版】
     "fukugyou-kakutei-calendar": "9209854",                                      # 2027年 家計カレンダー（3月の納付など）
     "nenmatsu-kakutei-chigai": "9209859",                                        # 医療費控除 集計シート（確定申告でしか受けられない控除）
+    "nenmatsu-okane-tetsuzuki": "9209858",                                       # ふるさと納税 寄附管理表（1月10日の申請締切）
 }
 
 
 # 2026-12-01 今日やること自動8番: 税金ガイド3本（年末調整・確定申告・医療費控除）に、関連する比較ページ・ほかの税金ガイド・
 # BOOTH商品（own_products.PRODUCTS にあるものだけ）をまとめて案内する枠。説明文は own_products の説明の範囲で書く。
 TAX_GUIDES = ("nenmatsu-chousei", "kakutei-shinkoku-fukugyou", "iryouhi-koujo", "kakutei-shinkoku-2027-nittei", "nenmatsu-iryouhi-keisan",
-              "fukugyou-20man-hayamihyou", "fukugyou-kakutei-calendar", "nenmatsu-kakutei-chigai")
+              "fukugyou-20man-hayamihyou", "fukugyou-kakutei-calendar", "nenmatsu-kakutei-chigai", "nenmatsu-okane-tetsuzuki")
 TAX_LINKS = {
     "nenmatsu-chousei": {
         "compare": [("furusato.html", "ふるさと納税 返礼品の比較", "年末調整で扱わないふるさと納税。年内の寄附先選びに"),
@@ -1124,6 +1296,11 @@ TAX_LINKS = {
         "compare": [("kaikei-soft.html", "クラウド会計ソフト3社の比較（freee・マネーフォワード・弥生）", "年末調整のあとに副業などで確定申告をする人の申告書づくりに"),
                     ("furusato.html", "ふるさと納税 返礼品の比較", "確定申告をする年はワンストップ特例が使えず、寄附金控除も申告")],
         "booth": ["9209858", "9179666", "9179621"],
+    },
+    "nenmatsu-okane-tetsuzuki": {
+        "compare": [("furusato.html", "ふるさと納税 返礼品の比較", "12月31日までの決済で2026年分。年内の寄附先選びに"),
+                    ("kaikei-soft.html", "クラウド会計ソフト3社の比較（freee・マネーフォワード・弥生）", "12月31日の帳簿の締めから確定申告までをソフトでまとめたい人向け")],
+        "booth": ["9189422", "9209859", "9179666"],
     },
 }
 
@@ -1171,6 +1348,7 @@ GUIDE_FREE_TRIALS = {
     "fukugyou-20man-hayamihyou": ["fukugyo-jikyu", "ryoshusho", "getsusho-mokuhyo"],
     "fukugyou-kakutei-calendar": ["fukugyo-jikyu", "ryoshusho", "seikyusho"],
     "nenmatsu-kakutei-chigai": ["fukugyo-jikyu", "ryoshusho"],
+    "nenmatsu-okane-tetsuzuki": ["ryoshusho", "fukugyo-jikyu"],
 }
 
 
@@ -1192,7 +1370,8 @@ def tax_bridge_box(g: dict) -> str:
              "nenmatsu-iryouhi-keisan": "還付の仕組みと医療費控除の控除額を計算例で確認",
              "fukugyou-20man-hayamihyou": "確定申告と住民税の申告が要るかをケース別の早見表で確認",
              "fukugyou-kakutei-calendar": "副業の人が12月から3月15日までにやることを時期順に確認",
-             "nenmatsu-kakutei-chigai": "だれが・いつ・どの控除を扱うかの違いと、両方必要になるケース"}
+             "nenmatsu-kakutei-chigai": "だれが・いつ・どの控除を扱うかの違いと、両方必要になるケース",
+             "nenmatsu-okane-tetsuzuki": "12月31日・銀行の休み・1月10日の締切を順番に確認"}
     lis =[f'<li><a href="guide-{s}.html">{html.escape(titles[s])}</a><span>{html.escape(notes[s])}</span></li>'
            for s in TAX_GUIDES if s in titles]
     i = TAX_BRIDGE_FREE_ID
@@ -1216,9 +1395,10 @@ def rakuten_links_box(g: dict) -> str:
     from urllib.parse import quote
     from build import rakuten_aff_url
     lis = []
-    for label, target, note in links:
+    # 2026-12-02 自動5番: data-pos をつけ、GA4 の aff_click で link_pos=other ではなく guide-link-N として数える
+    for n, (label, target, note) in enumerate(links, 1):
         url = (f"https://search.rakuten.co.jp/search/mall/{quote(target[7:])}/" if target.startswith("search:") else target)
-        lis.append(f'<li><a href="{html.escape(rakuten_aff_url(url))}" rel="sponsored noopener" target="_blank">{html.escape(label)}（楽天市場・PR）</a>'
+        lis.append(f'<li data-pos="guide-link-{n}"><a href="{html.escape(rakuten_aff_url(url))}" rel="sponsored noopener" target="_blank">{html.escape(label)}（楽天市場・PR）</a>'
                    f'<span>{html.escape(note)}</span></li>')
     head = g.get("rakuten_heading", "楽天市場で返礼品を探す")
     note = g.get("rakuten_note", "寄附の受付状況・お届け時期・寄附額は、リンク先の各返礼品ページで最新の情報を確認してください。")
@@ -1261,6 +1441,7 @@ def own_tools_box(g: dict) -> str:
 GUIDE_MID_PICK = {
     "kashitsuki": ("9209864", "加湿器や暖房を使う冬は、電気代などの固定費を見直すよい時期です。"),
     "denki-mofu": ("9209864", "暖房器具を買い足す前に、毎月の固定費とサブスクを並べて見直しておくと予算を決めやすくなります。"),
+    # 2026-12-02 今日やること自動130番: 説明文が短く題名の検索語が弱いガイド10本を、検索されやすい言い方（何が必要・どっち・コツ・対策）に
     "denki-dai": ("9209864", "電気代と一緒に、ほかの固定費やサブスクも並べて見直すと、節約できる額がまとめてわかります。"),
     "ketsuro": ("9209864", "冬の暖房・除湿で電気代が気になるときは、固定費全体の見直しもあわせて。"),
     "ashimoto-danbou": ("9209864", "暖房器具の電気代が気になるときは、固定費全体の見直しもあわせて。"),
@@ -1398,6 +1579,579 @@ def conclusion_box(g: dict, theme_title: str) -> str:
             f'<p class="go"><a href="{g["related"]}.html">{html.escape(theme_title)}の候補を楽天市場・Amazonで比べる →</a></p></div>')
 
 
+# 2026-12-02 自動45: 閲覧数がまだ取れないため、本文で「年末年始」を多く扱うガイド上位5本（言及数 27/25/19/11/11）
+NENMATSU_TOP5 = ("nenmatsu-okane-tetsuzuki", "nenmatsu-junbi", "kisei-mochimono", "furusato-shimekiri", "nengajo")
+
+# 2026-12-02 自動46: 上位5本の冒頭（リード文のすぐ下）に、本文中ほどと同じBOOTH商品への導線ボタン（utm_content=top_<id>）
+TOP_BOOTH_CSS = (".top-booth{margin:8px 0 12px;padding:8px 12px;border:1px solid #f0c9a8;background:#fff8f2;border-radius:8px;font-size:.9rem}"
+                 ".top-booth .tb-note{display:block;margin:0 0 6px;color:#555}"
+                 ".top-booth .tb-btn{display:inline-block;background:#e8590c;color:#fff;font-weight:700;padding:9px 16px;min-height:36px;"
+                 "border-radius:8px;text-decoration:none;max-width:100%;box-sizing:border-box}.top-booth .tb-btn:hover{background:#c94a06}")
+
+
+# 2026-12-02 自動73: 上位5本の冒頭を「この記事向けの1商品」ボタン1つに。記事ごとにいちばん合うBOOTH商品かnote記事を選ぶ
+# 値: ("booth", 商品ID, 理由) / ("note", noteのURL, ボタンの文字, 理由)。utm_content=top_pick1_<ID>
+TOP_PICK1 = {
+    "nenmatsu-okane-tetsuzuki": ("note", "https://note.com/kamendanshi/n/n2747ec040d7e",
+                                 "締切順のチェックリストをnoteで見る（12月分は無料）", "12月〜1月のお金の手続きを1枚で確かめたい人へ"),
+    "nenmatsu-junbi": ("booth", "9189423", "30項目を「完了」にすると進み具合が自動で出ます",
+                       "大掃除チェックリスト2026を見る（BOOTH・200円）"),
+    "kisei-mochimono": ("note", "https://note.com/kamendanshi/n/n78b26ca62c9d",
+                        "帰省・旅行の持ち物リストをnoteで見る", "出発の前日に上から確かめるだけ"),
+    "furusato-shimekiri": ("booth", "9209858", "寄附先と金額を記録し、申請書の期限までの日数を表示します",
+                           "ふるさと納税 寄附管理表を見る（BOOTH・300円）"),
+    "nengajo": ("booth", "9189422", "あげた・もらったお年玉の合計と差額を自動で計算します",
+                "お年玉管理表2027を見る（BOOTH・200円）"),
+}
+# 2026-12-02 自動83: ボタン文面を差しかえ（何ができるか＋価格が先に分かる形）。booth は4つめにボタンの文字を書ける。
+# 差しかえ前後の文面は agent/company/review/20261202_top_pick1_copy_v2.md
+
+# 2026-12-10 今日やること5158: 冒頭おすすめのクリックが1本だけだったため、10本すべての冒頭を
+# BOOTH閲覧上位3商品（9209858 ふるさと納税管理表 / 9234108 副業の収支シート / 9258921 領収書整理）の1つに差しかえ。
+# own_products.PRODUCTS に無い商品は、ここに書いた名前・価格をボタンに使う。
+TOP_PICK1_EXTRA = {"9234108": ("副業の確定申告 収支シート", 980), "9258921": ("副業 領収書整理シート", 680)}
+TOP_PICK1 = {
+    "furusato-shimekiri": ("booth", "9209858", "寄附先と金額を記録し、申請書の期限までの日数を表示します",
+                           "ふるさと納税 寄附管理表を見る（BOOTH・300円）"),
+    "furusato": ("booth", "9209858", "寄附先・金額・ワンストップ申請の期限を1枚で管理できます",
+                 "ふるさと納税 寄附管理表を見る（BOOTH・300円）"),
+    "nenmatsu-okane-tetsuzuki": ("booth", "9234108", "副業の売上・経費・税金の取り置きを自動で計算します",
+                                 "副業の確定申告 収支シートを見る（BOOTH・980円）"),
+    "nenmatsu-chousei": ("booth", "9234108", "年末調整で済まない副業の収入を、確定申告用にまとめられます",
+                         "副業の確定申告 収支シートを見る（BOOTH・980円）"),
+    "osechi-gourmet": ("booth", "9234108", "年末年始の出費も含めて、副業の収支と利益を月ごとに確かめられます",
+                       "副業の確定申告 収支シートを見る（BOOTH・980円）"),
+    "nenmatsu-junbi": ("booth", "9258921", "年内にたまった領収書を、科目別・月別に整理できます",
+                       "副業 領収書整理シートを見る（BOOTH・680円）"),
+    "oosouji": ("booth", "9258921", "大掃除で出てきた領収書を、確定申告の経費として科目別に整理できます",
+                "副業 領収書整理シートを見る（BOOTH・680円）"),
+    "nengajo": ("booth", "9258921", "年賀状・切手代など年末の領収書を、科目別・月別に整理できます",
+                "副業 領収書整理シートを見る（BOOTH・680円）"),
+    "oseibo": ("booth", "9258921", "取引先へのお歳暮など贈答の領収書を、経費として科目別に整理できます",
+               "副業 領収書整理シートを見る（BOOTH・680円）"),
+    "kisei-mochimono": ("booth", "9258921", "帰省・出張の交通費など年末の領収書を、科目別・月別に整理できます",
+                        "副業 領収書整理シートを見る（BOOTH・680円）"),
+}
+
+
+def top_pick1_btn(g: dict) -> str:
+    pick = TOP_PICK1.get(g["slug"])
+    if not pick:
+        return ""
+    utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+    if pick[0] == "note":
+        _, url, label, why = pick
+        key = url.rstrip("/").rsplit("/", 1)[-1]
+        cls = "tb-btn tb-note-btn tb-pick1"
+    else:
+        _, key, why = pick[:3]
+        custom = pick[3] if len(pick) > 3 else ""
+        from own_products import PRODUCTS
+        p = {x["id"]: x for x in PRODUCTS}.get(key)
+        if not p and key in TOP_PICK1_EXTRA:
+            p = {"name": TOP_PICK1_EXTRA[key][0], "price": TOP_PICK1_EXTRA[key][1]}
+        if not p:
+            return ""
+        price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+        url, label, cls = f"https://minatoku8.booth.pm/items/{key}", f"{p['name']}をBOOTHで見る（{price_s}）", "tb-btn tb-pick1"
+        if custom:
+            label = custom
+    href =f"{url}?{utm}&utm_content=top_pick1_{key}"
+    return ('<div class="top-booth top-pick1" data-pos="top-booth">'
+            f'<span class="tb-note">この記事向けの1商品：{html.escape(why)}（このサイトの運営者が作ったもの）</span>'
+            f'<a class="{cls}" href="{html.escape(href)}" target="_blank" rel="noopener">{html.escape(label)}</a></div>')
+
+
+# 2026-12-02 自動97: 年末年始ガイド上位10本のうち、冒頭の導線がなくBOOTH・noteへのリンクが少ない4本
+# （oosouji: BOOTH3種・note1 / furusato・oseibo・osechi-gourmet: note1）の冒頭に、BOOTH商品とnote記事のボタンを並べる。
+# 値: (BOOTH商品ID, 理由, noteのURL, noteボタンの文字)。utm_content=weak_booth_<ID> / weak_note_<noteID>
+WEAK_LINK_PICKS = {
+    "oosouji": ("9189423", "場所ごとの掃除を家族で分担し、進み具合が自動で表示されます",
+                "https://note.com/kamendanshi/n/n2747ec040d7e", "年末年始のお金の手続きチェックリストをnoteで読む（12月分は無料）"),
+    "furusato": ("9209858", "寄附先と金額を記録し、申請書の期限までの日数を表示します",
+                 "https://note.com/kamendanshi/n/n3032330853e4", "寄附記録をExcelでまとめる手順をnoteで読む"),
+    "oseibo": ("9209854", "お歳暮など行事の支出を書くと、月と年の合計が出ます",
+               "https://note.com/kamendanshi/n/n2747ec040d7e", "年末年始のお金の手続きチェックリストをnoteで読む（12月分は無料）"),
+    "osechi-gourmet": ("9209854", "おせちなど年末年始の支出を書くと、月と年の合計が出ます",
+                       "https://note.com/kamendanshi/n/n2747ec040d7e", "年末年始のお金の手続きチェックリストをnoteで読む（12月分は無料）"),
+}
+
+
+def weak_link_box(g: dict) -> str:
+    pick = WEAK_LINK_PICKS.get(g["slug"])
+    if not pick:
+        return ""
+    bid, why, nurl, nlabel = pick
+    from own_products import PRODUCTS
+    p = {x["id"]: x for x in PRODUCTS}.get(bid)
+    if not p:
+        return ""
+    utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+    price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+    burl = f"https://minatoku8.booth.pm/items/{bid}?{utm}&utm_content=weak_booth_{bid}"
+    nkey = nurl.rstrip("/").rsplit("/", 1)[-1]
+    nhref = f"{nurl}?{utm}&utm_content=weak_note_{nkey}"
+    return ('<div class="top-booth" data-pos="top-booth">'
+            f'<span class="tb-note">この記事と一緒に使える表と記事：{html.escape(why)}（このサイトの運営者が作ったもの）</span>'
+            f'<a class="tb-btn" href="{html.escape(burl)}" target="_blank" rel="noopener">{html.escape(p["name"])}をBOOTHで見る（{price_s}）</a>'
+            f'<a class="tb-btn tb-note-btn" href="{html.escape(nhref)}" target="_blank" rel="noopener">{html.escape(nlabel)}</a></div>')
+
+
+def top_booth_btn(g: dict) -> str:
+    if g["slug"] in TOP_PICK1:  # 2026-12-10 5158: 年末年始10本は冒頭おすすめ1本を優先
+        return top_pick1_btn(g)
+    if g["slug"] in WEAK_LINK_PICKS:
+        return weak_link_box(g)
+    if g["slug"] not in NENMATSU_TOP5:
+        return ""
+    if g["slug"] in TOP_PICK1:
+        return top_pick1_btn(g)
+    i = mid_pick_id(g)
+    if not i:
+        return ""
+    op = g.get("own_product")
+    if op and op.get("id") == i:
+        name, price = op["name"], op["price"]
+    else:
+        from own_products import PRODUCTS
+        p = {x["id"]: x for x in PRODUCTS}.get(i)
+        if not p:
+            return ""
+        name, price = p["name"], p["price"]
+    url = (f"https://minatoku8.booth.pm/items/{i}?utm_source=github_pages&utm_medium=web"
+           f"&utm_campaign=guide_{g['slug']}&utm_content=top_{i}")
+    price_s = "無料" if price == 0 else f"{price:,}円"
+    note_btn = top_note_btn(f"guide_{g['slug']}", "top_note") if g["slug"] in TOP_NOTE_SLUGS else ""
+    return ('<div class="top-booth" data-pos="top-booth"><span class="tb-note">この記事と一緒に使える表（このサイトの運営者が作った商品）</span>'
+            f'<a class="tb-btn" href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(name)}をBOOTHで見る（{price_s}）</a>{note_btn}</div>')
+
+
+# 2026-12-02 自動64: 年末年始ガイドと早見表の冒頭に、noteへの導線ボタンもならべる（utm_content=top_note）
+TOP_NOTE_SLUGS = ("nenmatsu-okane-tetsuzuki",)
+TOP_NOTE = ("https://note.com/kamendanshi/n/n2747ec040d7e", "年末年始のお金の手続きチェックリストをnoteで読む（12月分は無料）")
+TOP_NOTE_CSS = (".top-booth .tb-btn.tb-note-btn{background:#1d7a63;margin:6px 0 0 6px}.top-booth .tb-btn.tb-note-btn:hover{background:#155c4a}"
+                "@media(max-width:600px){.top-booth .tb-btn,.top-booth .tb-btn.tb-note-btn{display:block;margin:6px 0 0;text-align:center}}")
+
+
+def top_note_btn(campaign: str, content: str) -> str:
+    url = f"{TOP_NOTE[0]}?utm_source=github_pages&utm_medium=web&utm_campaign={campaign}&utm_content={content}"
+    return f'<a class="tb-btn tb-note-btn" href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(TOP_NOTE[1])}</a>'
+
+
+def top_shop_note_box(campaign: str, booth_id: str) -> str:
+    """ガイド以外のページ（早見表など）の冒頭用: BOOTHとnoteのボタンを1つの囲みに"""
+    from own_products import PRODUCTS
+    p = {x["id"]: x for x in PRODUCTS}.get(booth_id)
+    if not p:
+        return ""
+    url = (f"https://minatoku8.booth.pm/items/{booth_id}?utm_source=github_pages&utm_medium=web"
+           f"&utm_campaign={campaign}&utm_content=top_{booth_id}")
+    price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+    return ('<div class="top-booth" data-pos="top-booth"><span class="tb-note">このページと一緒に使える表と記事（このサイトの運営者が作ったもの）</span>'
+            f'<a class="tb-btn" href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(p["name"])}をBOOTHで見る（{price_s}）</a>'
+            f'{top_note_btn(campaign, "top_note")}</div>')
+
+
+# 2026-12-02 自動104: 年末年始ガイド上位10本（nenmatsu_top10_seo_20261202.md と同じ10本）の冒頭に「今日やる3つ」。
+# 3つは本文に書いてある手順だけ（架空の日付・値段なし）。各行は本文の見出し（step-N）へ飛べる。
+# 下にBOOTH商品とnote記事の文字リンク: utm_campaign=guide_<slug> / utm_content=today3_booth_<ID>・today3_note_<noteID>
+_T3_NOTE = {
+    "n2747ec040d7e": "年末年始のお金の手続きチェックリスト（note・12月分は無料）",
+    "n8e213b89ac5d": "ふるさと納税、年末の駆け込みで失敗しないための3つの確認（note・無料）",
+    "n11c224c02a74": "お年玉の記録のしかた4ステップ（note・無料）",
+    "n78b26ca62c9d": "帰省・旅行の持ち物リスト（note）",
+}
+TODAY3 = {
+    "nenmatsu-junbi": ([("おせち・お取り寄せの予約締切日とお届け日を、販売ページで確かめる", 1),
+                        ("ふるさと納税は12月31日までの寄附が今年の分。寄附先と金額を一覧にする", 2),
+                        ("大掃除をやる場所を書き出し、場所ごとに日を割りふる", 3)], "9189423", "n2747ec040d7e"),
+    "nenmatsu-okane-tetsuzuki": ([("ふるさと納税の支払い方法ごとの、年内の受付終了時刻を確かめる", 2),
+                                  ("年末調整で出し忘れた控除証明書がないか見直す", 2),
+                                  ("年末年始に来る家賃・カード・公共料金の引き落としに備え、口座残高を確かめる", 3)],
+                                 "9209854", "n2747ec040d7e"),
+    "furusato-shimekiri": ([("シミュレーターで上限額の目安を出し、少し余裕を持たせた寄附額を決める", 2),
+                            ("クレジットカードなど、手続きした日に決済が終わる方法で申し込む", 1),
+                            ("寄附した日・自治体・金額・支払い方法を、その日のうちに記録する", 4)], "9209858", "n8e213b89ac5d"),
+    "furusato": ([("ふるさと納税サイトのシミュレーターで、上限額の目安を調べる", 1),
+                  ("返礼品のお届け時期と、冷凍庫の空きを確かめる", 2),
+                  ("寄附先が5自治体以内か数え、ワンストップ特例か確定申告かを決める", 3)], "9209858", "n8e213b89ac5d"),
+    "nenmatsu-chousei": ([("勤務先から届く申告書と、提出の締切を確かめる", 1),
+                          ("届いた控除証明書を、1つの封筒やファイルにまとめる", 2),
+                          ("パートやアルバイトをしている家族に、年末までの収入の見込みを聞く", 3)], "9209859", "n2747ec040d7e"),
+    "oosouji": ([("やる場所を書き出し、場所ごとに日と担当を割りふる", 1),
+                 ("今日の場所は、照明やエアコンなど高いところから始める", 2),
+                 ("換気扇・コンロは洗剤をつけ置きし、その間に別の場所を進める", 3)], "9189423", "n2747ec040d7e"),
+    "nengajo": ([("去年の年賀状や住所録を見て、送る相手と枚数を決める", 1),
+                 ("手書き・自宅で印刷・印刷サービスのどれで作るか決める（印刷サービスは受付締切も確認）", 2),
+                 ("日本郵便の公式サイトで、今年の投函の目安を確かめる", 4)], "9189422", "n11c224c02a74"),
+    "oseibo": ([("相手の住んでいる地域の、お歳暮を贈る時期を確かめる", 1),
+                ("相手との関係で予算を決める（職場・取引先は受け取れるかも確認）", 2),
+                ("通販なら、のしの種類・名入れと、届く日時を指定できるかを確かめる", 4)], "9209854", "n2747ec040d7e"),
+    "osechi-gourmet": ([("家族の人数と、ほかの料理も用意するかで量を決める", 1),
+                        ("冷凍なら解凍の方法と時間、冷凍庫・冷蔵庫に入る大きさを確かめる", 2),
+                        ("予約の締切と、12月30日・31日など受け取れる日を選べるかを確かめる", 3)], "9209854", "n2747ec040d7e"),
+    "kisei-mochimono": ([("持ち物を書き出す（常備薬・保険証やマイナンバーカード・充電器は忘れやすい）", 1),
+                         ("帰省の日数と重さに合うモバイルバッテリーを用意する", 2),
+                         ("飛行機に乗るなら、航空会社のモバイルバッテリー持ち込みの決まりを確かめる", 3)], "9189422", "n78b26ca62c9d"),
+}
+TODAY3_CSS = ("/*today3*/.today3{margin:10px 0 14px;padding:10px 14px;border:2px solid #1d7a63;background:#f3fbf8;border-radius:10px}"
+              ".today3 .t3-h{margin:0 0 6px;font-weight:700;color:#155c4a;font-size:1rem}"
+              ".today3 ol{margin:0 0 8px;padding-left:1.4em}.today3 li{margin:3px 0;line-height:1.6}"
+              ".today3 li a{font-size:.85rem;margin-left:4px}"
+              ".today3 .t3-links{margin:6px 0 0;font-size:.88rem;line-height:1.8;border-top:1px dashed #9cc9bb;padding-top:6px}"
+              ".today3 .t3-links a{font-weight:700;color:#0b57d0}")
+
+
+def today3_box(g: dict) -> str:
+    t = TODAY3.get(g["slug"])
+    if not t:
+        return ""
+    items, bid, nkey = t
+    from own_products import PRODUCTS
+    p = {x["id"]: x for x in PRODUCTS}.get(bid)
+    utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+    steps = {n for n, _ in enumerate(g["sections"], 1)}
+    lis = "".join(f'<li>{html.escape(txt)}' + (f'<a href="#step-{n}">くわしく</a>' if n in steps else "") + "</li>"
+                  for txt, n in items)
+    links = []
+    if p:
+        price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+        u = f"https://minatoku8.booth.pm/items/{bid}?{utm}&utm_content=today3_booth_{bid}"
+        links.append(f'表で進める：<a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(p["name"])}（BOOTH・{price_s}）</a>')
+    if nkey in _T3_NOTE:
+        u = f"https://note.com/kamendanshi/n/{nkey}?{utm}&utm_content=today3_note_{nkey}"
+        links.append(f'記事で確かめる：<a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(_T3_NOTE[nkey])}</a>')
+    tail = (f'<p class="t3-links">{"<br>".join(links)}<br><small>（このサイトの運営者が作ったもの）</small></p>' if links else "")
+    return (f'<div class="today3" id="today3" data-pos="today3"><p class="t3-h">年末前に、今日やる3つ</p>'
+            f'<ol>{lis}</ol>{tail}</div>')
+
+
+# 2026-12-02 今日やること自動109番: 年末年始ガイド上位10本の末尾に「次に読む」枠（関連ガイド2本・読む理由つき）。
+# 上位10本どうしで回し、どのページにも2本以上の被リンクが入るようにした。理由の文は各ガイドの本文にある話題だけ。
+NEXT2 = {
+    "nenmatsu-junbi": [("nenmatsu-okane-tetsuzuki", "12月31日までのお金の締切を、締切順に確かめる"),
+                       ("kisei-mochimono", "帰省・旅行に出る前の持ち物を確かめる")],
+    "nenmatsu-okane-tetsuzuki": [("furusato-onestop", "1月10日必着のワンストップ特例の申請書と書類をそろえる"),
+                                 ("furusato-shimekiri", "ふるさと納税の年内の締切と、決済日の注意点")],
+    "furusato-onestop": [("nenmatsu-okane-tetsuzuki", "ほかの年末年始のお金の手続きも締切順に確かめる"),
+                         ("furusato-shimekiri", "ふるさと納税の年内の締切と、決済日の注意点")],
+    "furusato-shimekiri": [("furusato", "上限額の目安と、返礼品の選び方"),
+                           ("nenmatsu-okane-tetsuzuki", "ほかの年末年始のお金の手続きもまとめて確かめる")],
+    "furusato": [("furusato-shimekiri", "年内に間に合わせるための締切と支払い方法"),
+                 ("nenmatsu-chousei", "年末調整との関係と、確定申告が必要なケース")],
+    "nenmatsu-chousei": [("nenmatsu-okane-tetsuzuki", "年末年始のお金の手続きを締切順に確かめる"),
+                         ("furusato", "ふるさと納税の上限額の目安と申し込み方")],
+    "oosouji": [("nenmatsu-junbi", "大掃除のほかの年末準備を、やる順に確かめる"),
+                ("nengajo", "年賀状の準備と投函の目安")],
+    "nengajo": [("oseibo", "お歳暮を贈る時期とマナー"),
+                ("kisei-mochimono", "帰省・旅行の持ち物チェック")],
+    "oseibo": [("nengajo", "年賀状の準備と投函の目安"),
+               ("osechi-gourmet", "おせちの選び方と予約の締切")],
+    "osechi-gourmet": [("kisei-mochimono", "帰省・旅行の持ち物チェック"),
+                       ("nenmatsu-junbi", "おせちのほかの年末準備を、やる順に確かめる")],
+    "kisei-mochimono": [("osechi-gourmet", "おせちの選び方と予約の締切"),
+                        ("oosouji", "出かける前に終わらせたい大掃除の進め方")],
+}
+NEXT2_CSS = ("/*next2*/.next2{margin:18px 0 14px;padding:12px 14px;border:2px solid #0b57d0;background:#f4f8ff;border-radius:10px}"
+             ".next2 .n2-h{margin:0 0 8px;font-weight:700;color:#0b3d91;font-size:1.02rem}"
+             ".next2 ul{margin:0;padding:0;list-style:none}.next2 li{margin:6px 0;line-height:1.6}"
+             ".next2 li a{font-weight:700;color:#0b57d0}.next2 li span{display:block;font-size:.86rem;color:#444}")
+
+
+def next2_box(g: dict) -> str:
+    by = {x["slug"]: x for x in GUIDES}
+    picks = [(by[s], why) for s, why in NEXT2.get(g["slug"], []) if s in by and s != g["slug"]]
+    if not picks:
+        return ""
+    lis = "".join(f'<li><a href="guide-{r["slug"]}.html">{html.escape(r["title"].split("｜")[0])} →</a>'
+                  f'<span>{html.escape(why)}</span></li>' for r, why in picks)
+    return f'<div class="next2" id="next2" data-pos="next2"><p class="n2-h">次に読む</p><ul>{lis}</ul></div>'
+
+
+# 2026-12-02 今日やること自動121番: 年末年始ガイド上位10本の冒頭と末尾のボタン導線。
+# 点検（docs/ 公開中のHTML）: 末尾（関連ガイド以降）は10本ともBOOTH・noteが文字リンクだけでボタンなし。
+# 冒頭は nenmatsu-chousei だけ、記事に合う表・noteのボタンがなかった（nenmatsu-junbi・furusato-shimekiri は
+# 自動73で「冒頭のボタンは1つだけ」と決めた上位5本なので冒頭には足さない）。
+# 商品とnoteは TODAY3 と同じ組み合わせ。utm_content=edgebtn_<top|end>_booth_<ID>・edgebtn_<top|end>_note_<noteID>
+EDGE_BTN_TOP = {"nenmatsu-chousei": ("booth", "note")}
+EDGE_BTN_TEXT = {"top": "この記事と一緒に使える表と記事（このサイトの運営者が作ったもの）",
+                 "end": "読み終えたら、手元で進める（このサイトの運営者が作ったもの）"}
+EDGE_BTN_CSS = ("/*edgebtn*/.edgebtn{margin:8px 0 12px;padding:10px 12px;border:2px solid #e8590c;background:#fff8f2;border-radius:10px;font-size:.92rem}"
+                ".edgebtn .eb-h{display:block;margin:0 0 4px;color:#555}"
+                ".edgebtn .tb-btn{display:block;margin:6px 0 0;text-align:center;background:#e8590c;color:#fff;font-weight:700;padding:10px 16px;"
+                "min-height:36px;border-radius:8px;text-decoration:none;max-width:100%;box-sizing:border-box}"
+                ".edgebtn .tb-btn.tb-note-btn{background:#1d7a63}")
+
+
+def edge_btn_box(g: dict, pos: str) -> str:
+    t = TODAY3.get(g["slug"])
+    if not t:
+        return ""
+    kinds = ("booth", "note") if pos == "end" else EDGE_BTN_TOP.get(g["slug"], ())
+    if not kinds:
+        return ""
+    _, bid, nkey = t
+    from own_products import PRODUCTS
+    p = {x["id"]: x for x in PRODUCTS}.get(bid)
+    utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+    btns = []
+    if "booth" in kinds and p:
+        price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+        u = f"https://minatoku8.booth.pm/items/{bid}?{utm}&utm_content=edgebtn_{pos}_booth_{bid}"
+        btns.append(f'<a class="tb-btn" href="{html.escape(u)}" target="_blank" rel="noopener">'
+                    f'{html.escape(p["name"])}をBOOTHで見る（{price_s}）</a>')
+    if "note" in kinds and nkey in _T3_NOTE:
+        u = f"https://note.com/kamendanshi/n/{nkey}?{utm}&utm_content=edgebtn_{pos}_note_{nkey}"
+        label = _T3_NOTE[nkey].replace("（note・", "（").replace("（note）", "")
+        btns.append(f'<a class="tb-btn tb-note-btn" href="{html.escape(u)}" target="_blank" rel="noopener">'
+                    f'{html.escape(label)}をnoteで読む</a>')
+    if not btns:
+        return ""
+    return (f'<div class="edgebtn" id="edgebtn-{pos}" data-pos="edgebtn-{pos}"><span class="eb-h">{EDGE_BTN_TEXT[pos]}</span>'
+            + "".join(btns) + "</div>")
+
+
+# 2026-12-02 今日やること自動114番: 年末年始ガイド上位10本の「まとめ」の前に、検索されやすい問いの形の見出し（h2）と
+# 本文にある事実だけで書いた短い答え、続けてBOOTH・noteへの導線文を入れる。商品とnoteは TODAY3 と同じもの。
+# utm_campaign=guide_<slug> / utm_content=srchq_booth_<ID>・srchq_note_<noteID>
+SEARCH_Q = {
+    "nenmatsu-junbi": ("年末年始の準備は何から？やることの順番",
+        "締切があるおせち・お取り寄せの予約とふるさと納税（12月31日まで）を先に済ませ、大掃除は場所ごとに日を分けて進め、最後にお店の休みに備えて水やトイレットペーパーを少し多めに用意します。",
+        "大掃除のやる場所と進み具合を、表で家族と分けたい人に"),
+    "nenmatsu-okane-tetsuzuki": ("年末年始のお金の手続きはいつまで？12月31日・1月10日の締切",
+        "ふるさと納税の決済と年末調整の書類は12月31日まで（年末調整は勤務先の期限）、銀行が休む12月31日〜1月3日の引き落としに備えて残高を確かめ、ワンストップ特例の申請書は1月10日必着です。",
+        "年末年始の引き落としや行事の支出を、月ごとにまとめて見たい人に"),
+    "furusato-shimekiri": ("ふるさと納税は12月31日の何時まで？間に合う支払い方法",
+        "締切は申し込んだ日ではなく決済が終わった日で決まります。クレジットカードなどのオンライン決済は年末の駆け込みに向き、銀行振込や払込票は金融機関の休みと重なると翌年の扱いになるおそれがあります。受付終了の時刻は自治体やサイトごとに確認します。",
+        "寄附した自治体・金額・支払い方法を、その日のうちに記録したい人に"),
+    "furusato": ("ふるさと納税は年末の駆け込みでも間に合う？確認する3つ",
+        "12月31日までに決済が終われば今年の分です。申し込む前に、シミュレーターでの上限額の目安、返礼品の届く時期と冷凍庫の空き、寄附先が5自治体以内でワンストップ特例（1月10日必着）を使えるかを確かめます。",
+        "寄附先が何自治体になったか、合計がいくらかを数えたい人に"),
+    "nenmatsu-chousei": ("年末調整で何を出す？必要書類と確定申告が要る人",
+        "扶養控除等申告書・保険料控除申告書などの申告書と、生命保険料・地震保険料の控除証明書を出します。医療費控除、ワンストップ特例を使わないふるさと納税、住宅ローン控除の1年目は年末調整では受けられず、確定申告が必要です。",
+        "確定申告に回す医療費の領収書を、家族ごとに集計したい人に"),
+    "oosouji": ("大掃除はどこから始める？やる順番と場所リスト",
+        "やる場所を書き出して場所ごとに日を分け、照明やエアコンなど高いところから始めて最後に床へ。部屋の奥から入口に向かって進め、換気扇やコンロの油汚れはつけ置きしている間に別の場所を進めます。",
+        "やる場所と担当を書き出して、家族で進み具合を見たい人に"),
+    "nengajo": ("年賀状はいつまでに出す？準備の順番",
+        "元日に届けるための投函の目安は毎年日本郵便が案内するので、公式サイトで今年の日付を確かめます。その前に送る相手と枚数を決め、手書き・自宅で印刷・印刷サービスから作り方を選び、宛名の住所録を作っておきます。",
+        "年明けのお年玉も、あげた・もらったを記録したい人に"),
+    "oseibo": ("お歳暮はいつまでに贈る？遅れたときはどうする",
+        "贈る時期は地域で少しちがうので、相手の地域の習わしを確かめます。時期を過ぎたときは、のしを「御年賀」や「寒中御見舞」に変えて贈る方法があります。",
+        "お歳暮など年末の行事の支出を、月と年の合計で見たい人に"),
+    "osechi-gourmet": ("おせちの予約はいつまで？通販で届く日と解凍時間",
+        "年末はお届け日が決まっている商品が多く、予約の締切もあります。12月30日や31日着など受け取れる日を選べるか、冷凍なら冷蔵庫での解凍に丸1日ほどかかるものもあるので、解凍方法と時間を予約前に確かめます。",
+        "おせちなど年末年始の支出を、月と年の合計で見たい人に"),
+    "kisei-mochimono": ("帰省の持ち物で忘れやすいものは？",
+        "常備薬、保険証やマイナンバーカード、充電器が忘れやすいものの代表です。飛行機に乗るならモバイルバッテリーは預け荷物に入れられず、機内に持ち込みます。前日までに書き出しておくと当日の忘れ物を減らせます。",
+        "帰省先でのお年玉の、あげた・もらったを記録したい人に"),
+}
+SEARCH_Q_CSS = ("/*srchq*/.srchq-a{margin:0 0 8px}.srchq-go{margin:6px 0 16px;padding:10px 14px;border-left:4px solid #e8590c;"
+                "background:#fff8f2;border-radius:6px;font-size:.92rem;line-height:1.8}.srchq-go a{font-weight:700;color:#0b57d0}")
+
+
+def search_q_box(g: dict) -> str:
+    q = SEARCH_Q.get(g["slug"])
+    t = TODAY3.get(g["slug"])
+    if not q or not t:
+        return ""
+    h, ans, who = q
+    _, bid, nkey = t
+    from own_products import PRODUCTS
+    p = {x["id"]: x for x in PRODUCTS}.get(bid)
+    utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+    go = []
+    if p:
+        price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+        u = f"https://minatoku8.booth.pm/items/{bid}?{utm}&utm_content=srchq_booth_{bid}"
+        go.append(f'{html.escape(who)}は、BOOTHの<a href="{html.escape(u)}" target="_blank" rel="noopener">'
+                  f'{html.escape(p["name"])}（{price_s}）</a>が使えます。')
+    if nkey in _T3_NOTE:
+        u = f"https://note.com/kamendanshi/n/{nkey}?{utm}&utm_content=srchq_note_{nkey}"
+        go.append(f'手順を記事で1つずつ確かめたいときは、noteの<a href="{html.escape(u)}" target="_blank" rel="noopener">'
+                  f'{html.escape(_T3_NOTE[nkey])}</a>もどうぞ。')
+    tail = (f'<p class="srchq-go" data-pos="srchq">{"".join(go)}<small>（どちらもこのサイトの運営者が作ったもの）</small></p>'
+            if go else "")
+    return f'<h2 id="srchq">{html.escape(h)}</h2>\n<p class="srchq-a">{html.escape(ans)}</p>\n{tail}'
+
+
+# 2026-12-02 今日やること自動115番: 年末年始ガイド10本のうち、BOOTH・noteへのリンクが多く（自動97の比較: 21・14・14本）
+# 冒頭の導線もある上位3本の冒頭（リード文のすぐ下）に「この記事の結論」3行。本文に書いてある事実だけを短くした。
+# この3本は自動36の「先に結論」と重なるので、そちらは出さない。導線は TODAY3 と同じ商品・note（utm_content=concl3_*）
+CONCL3 = {
+    "nenmatsu-okane-tetsuzuki": [
+        "12月31日まで：ふるさと納税の決済、年末調整の書類、医療費の領収書の整理、副業の帳簿の締めを済ませる",
+        "12月31日〜1月3日：多くの銀行が休むので、引き落とし用の残高を多めにし、年内に届けたい振込は早めに済ませる",
+        "1月：ワンストップ特例の申請書は1月10日必着。源泉徴収票を受け取ったら確定申告の書類を1か所にまとめる"],
+    "nengajo": [
+        "元日に届けるための投函の目安は毎年日本郵便が案内するので、今年の日付は公式サイトで確かめる",
+        "準備は、送る相手と枚数を決める→作り方（手書き・自宅で印刷・印刷サービス）を選ぶ→宛名を用意する、の順",
+        "印刷サービスには受付の締切があり、直前は混みやすいので、目安の日より余裕をもって進める"],
+    "kisei-mochimono": [
+        "持ち物は前日までに書き出す。常備薬、保険証やマイナンバーカード、充電器は忘れやすいものの代表",
+        "移動が長いとスマートフォンの電池が減りやすいので、日数と重さに合うモバイルバッテリーを用意する",
+        "飛行機ではモバイルバッテリーは預け荷物に入れられず機内持ち込み。容量の決まりは航空会社の案内で確かめる"],
+}
+CONCL3_CSS = ("/*concl3top*/.concl3{margin:10px 0 14px;padding:10px 14px;border:2px solid #1a73e8;background:#f5f9ff;border-radius:10px}"
+              ".concl3 .c3-h{margin:0 0 6px;font-weight:700;color:#0b3d91;font-size:1.02rem}"
+              ".concl3 ol{margin:0;padding-left:1.4em}.concl3 li{margin:3px 0;line-height:1.7}"
+              ".concl3 .c3-go{margin:8px 0 0;font-size:.88rem;line-height:1.8;border-top:1px dashed #9db8e8;padding-top:6px}"
+              ".concl3 .c3-go a{font-weight:700;color:#0b57d0}")
+
+
+def concl3_box(g: dict) -> str:
+    lines = CONCL3.get(g["slug"])
+    if not lines:
+        return ""
+    lis = "".join(f"<li>{html.escape(x)}</li>" for x in lines)
+    go = []
+    t = TODAY3.get(g["slug"])
+    if t:
+        _, bid, nkey = t
+        from own_products import PRODUCTS
+        p = {x["id"]: x for x in PRODUCTS}.get(bid)
+        utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+        if p:
+            price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+            u = f"https://minatoku8.booth.pm/items/{bid}?{utm}&utm_content=concl3_booth_{bid}"
+            go.append(f'表で進める：<a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(p["name"])}（BOOTH・{price_s}）</a>')
+        if nkey in _T3_NOTE:
+            u = f"https://note.com/kamendanshi/n/{nkey}?{utm}&utm_content=concl3_note_{nkey}"
+            go.append(f'記事で確かめる：<a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(_T3_NOTE[nkey])}（note）</a>')
+    tail = (f'<p class="c3-go">{"<br>".join(go)}<br><small>（このサイトの運営者が作ったもの）</small></p>' if go else "")
+    return (f'<div class="concl3" id="concl3" data-pos="concl3"><p class="c3-h">この記事の結論</p>'
+            f'<ol>{lis}</ol>{tail}</div>')
+
+
+# 2026-12-02 今日やること自動120番: 自動115と同じ上位3本に「12月中に済ませる手続き」早見表と、BOOTH・noteへの案内ボタン。
+# 表の中身は各ガイドの本文に書いてある事実だけ（年ごとに変わる日付は「公式の案内で確認」）。商品・noteは TODAY3 と同じ。
+# utm_campaign=guide_<slug> / utm_content=dec_booth_<ID>・dec_note_<noteID>
+DEC_TABLE = {
+    "nenmatsu-okane-tetsuzuki": [
+        ("ふるさと納税の寄附", "12月31日までに決済が終わる", "支払い方法ごとの受付終了時刻（サイト・自治体）"),
+        ("年末調整の書類と控除証明書", "勤務先が決めた期限まで", "出し忘れた控除証明書がないか見直す"),
+        ("医療費の領収書の整理", "12月31日まで（1年分）", "家族ごと・病院ごとに合計しておく"),
+        ("副業の帳簿の締め", "12月31日", "1年分の売上と経費の合計を出す"),
+        ("引き落とし用の残高・年内の振込", "銀行が休む12月31日〜1月3日の前", "利用している銀行の年末の受付時間"),
+        ("お年玉用の新しいお札への両替", "窓口・両替機が使える年内", "両替の手数料と枚数の決まり（銀行ごと）"),
+    ],
+    "nengajo": [
+        ("送る相手と枚数を決める", "最初に", "去年の年賀状・住所録、喪中・住所変更の印"),
+        ("作り方を選ぶ（手書き・自宅印刷・印刷サービス）", "相手と枚数が決まったら", "印刷サービスは受付の締切、自宅印刷はインクと用紙"),
+        ("宛名の住所録を作る", "印刷の前", "名前・郵便番号・住所を表計算ソフトに一覧"),
+        ("投函する", "元日に届く投函の目安まで", "今年の日付は日本郵便の公式サイト"),
+    ],
+    "kisei-mochimono": [
+        ("持ち物を書き出す", "出発の前日まで", "常備薬・保険証やマイナンバーカード・充電器"),
+        ("モバイルバッテリーを用意する", "出発前", "帰省の日数と持ち歩く重さ、本体の容量表示（Wh・mAh）"),
+        ("飛行機の持ち込みの決まりを確かめる", "出発前", "乗る航空会社の案内（預け荷物には入れられない）"),
+        ("おみやげ・必要なものをそろえる", "お店が休みになる前", "日持ちするおみやげを選ぶ"),
+    ],
+}
+DEC_TABLE_CSS = ("/*dectbl*/.dectbl{margin:12px 0 16px;padding:10px 12px;border:2px solid #b3261e;background:#fffaf9;border-radius:10px}"
+                 ".dectbl .dt-h{margin:0 0 6px;font-weight:700;color:#8c1d18;font-size:1.02rem}"
+                 ".dectbl .dt-wrap{overflow-x:auto}.dectbl table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff}"
+                 ".dectbl th,.dectbl td{border:1px solid #e6c9c6;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.6}"
+                 ".dectbl th{background:#fbe9e7;color:#5f1410;white-space:nowrap}"
+                 ".dectbl .dt-note{margin:6px 0 8px;font-size:.8rem;color:#555}"
+                 ".dectbl .dt-btns{display:flex;flex-wrap:wrap;gap:8px}"
+                 ".dectbl .dt-btn{display:inline-block;padding:10px 14px;border-radius:8px;color:#fff;font-weight:700;text-decoration:none;"
+                 "background:#e8590c;line-height:1.5}.dectbl .dt-btn:hover{background:#c24a08}"
+                 ".dectbl .dt-btn.dt-note-btn{background:#1d7a63}.dectbl .dt-btn.dt-note-btn:hover{background:#155c4a}"
+                 "@media(max-width:600px){.dectbl .dt-btn{display:block;width:100%;text-align:center;box-sizing:border-box}}")
+
+
+def dec_table_box(g: dict) -> str:
+    rows = DEC_TABLE.get(g["slug"])
+    t = TODAY3.get(g["slug"])
+    if not rows:
+        return ""
+    trs = "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td><td>{html.escape(c)}</td></tr>" for a, b, c in rows)
+    btns = []
+    if t:
+        _, bid, nkey = t
+        from own_products import PRODUCTS
+        p = {x["id"]: x for x in PRODUCTS}.get(bid)
+        utm = f"utm_source=github_pages&utm_medium=web&utm_campaign=guide_{g['slug']}"
+        if p:
+            price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+            u = f"https://minatoku8.booth.pm/items/{bid}?{utm}&utm_content=dec_booth_{bid}"
+            btns.append(f'<a class="dt-btn" href="{html.escape(u)}" target="_blank" rel="noopener">'
+                        f'{html.escape(p["name"])}をBOOTHで見る（{price_s}）</a>')
+        if nkey in _T3_NOTE:
+            u = f"https://note.com/kamendanshi/n/{nkey}?{utm}&utm_content=dec_note_{nkey}"
+            btns.append(f'<a class="dt-btn dt-note-btn" href="{html.escape(u)}" target="_blank" rel="noopener">'
+                        f'{html.escape(_T3_NOTE[nkey])}を読む</a>')
+    tail = (f'<p class="dt-note">表に書いて進めたい人・記事で1つずつ確かめたい人向け（どちらもこのサイトの運営者が作ったもの）</p>'
+            f'<div class="dt-btns">{"".join(btns)}</div>' if btns else "")
+    return (f'<div class="dectbl" id="dectbl" data-pos="dectbl"><p class="dt-h">12月中に済ませる手続き 早見表</p>'
+            f'<div class="dt-wrap"><table><thead><tr><th>やること</th><th>いつまで</th><th>確かめること</th></tr></thead>'
+            f'<tbody>{trs}</tbody></table></div>'
+            f'<p class="dt-note">期限は年によって変わることがあります。最終的には公式の案内で確認してください。</p>{tail}</div>')
+
+
+# 2026-12-02 今日やること自動124番: 上位3本（CONCL3）の本文途中（まとめの1つ前の見出しのあと）に、BOOTH商品への導線を1か所。
+# 中ほどの枠（mid_pick）と同じ商品は重ねず、その見出しの内容に合う商品を選んだ。説明は own_products の説明の範囲だけ。
+# utm_campaign=guide_<slug> / utm_content=mid2_booth_<ID>
+MID2_BOOTH = {
+    "nenmatsu-okane-tetsuzuki": ("9209859", "医療費控除を受ける人は、1年分の医療費を受診者・病院ごとに合計しておくと、申告書の明細づくりが楽になります。"),
+    "nengajo": ("9209854", "年賀状のはがき代・印刷代やお年玉など、年末年始は決まった時期の支出が重なります。来年の分を先に書いておくと予算を立てやすくなります。"),
+    "kisei-mochimono": ("9209854", "帰省の交通費やおみやげ代など、年末年始は決まった時期の支出が重なります。来年の分を先に書いておくと予算を立てやすくなります。"),
+}
+MID2_CSS = ("/*mid2*/.mid2-go{margin:8px 0 16px;padding:10px 14px;border-left:4px solid #e8590c;background:#fff8f2;"
+            "border-radius:6px;font-size:.92rem;line-height:1.8}.mid2-go a{font-weight:700;color:#0b57d0}")
+
+
+def mid2_booth_box(g: dict) -> str:
+    m = MID2_BOOTH.get(g["slug"])
+    if not m:
+        return ""
+    bid, lead = m
+    from own_products import PRODUCTS
+    p = {x["id"]: x for x in PRODUCTS}.get(bid)
+    if not p:
+        return ""
+    price_s = "無料" if p["price"] == 0 else f"{p['price']:,}円"
+    u = (f"https://minatoku8.booth.pm/items/{bid}?utm_source=github_pages&utm_medium=web"
+         f"&utm_campaign=guide_{g['slug']}&utm_content=mid2_booth_{bid}")
+    return (f'<p class="mid2-go" data-pos="mid2-booth">{html.escape(lead)}{html.escape(p["desc"])}'
+            f'<a href="{html.escape(u)}" target="_blank" rel="noopener">→ {html.escape(p["name"])}（BOOTH・{price_s}）を見る</a>'
+            f'<small>（このサイトの運営者が作ったもの）</small></p>')
+
+
+# 2026-12-10 今日やること5242: 12月の準備チェックのガイドに、BOOTH閲覧上位3商品（GA4 12/3-12/9）をPR表記つきで案内する枠。
+# 商品名・価格はBOOTHで確認済みのもの（own_products.FREE_TRIALS・booth4_item_pages と同じ）。値段は変わることがあると書く。
+TOP3_PR_GUIDES = {"fukugyou-kakutei-12gatsu-check"}
+TOP3_PR_ITEMS = [
+    ("9234108", "副業の時給が見える収支シート", "980円", "売上のチェックに", "作業時間・売上・経費を入れると、利益と実質時給が出ます。完全版は確定申告の準備のシートつき。", "item-fukugyou-jikyu-shuushi.html"),
+    ("9258921", "副業の領収書整理シート", "680円", "経費のチェックに", "領収書を1行ずつ入れると保管番号がつき、科目別・月別にまとまります。確定申告チェックつき。", ""),
+    ("9258948", "収支帳簿 エクセルテンプレート", "680円", "12月31日の締めに", "売上と経費を1行ずつ入れると、勘定科目別の年間合計と家事按分が自動で出ます。", "item-fukugyou-choubo-excel.html"),
+]
+TOP3_PR_CSS = (".chk3{margin:18px 0;border:1px solid #c9d6e8;border-left:6px solid #2f5d8a;border-radius:4px 10px 10px 4px;background:#fbfcfe;padding:12px 14px}"
+               ".chk3 .pr-tag{display:inline-block;font-size:.75rem;color:#5a6472;border:1px solid #c3c9d1;border-radius:3px;padding:0 6px;margin-bottom:6px}"
+               ".chk3 h2{margin:.2em 0 .5em;font-size:1.1rem}.chk3 ol{margin:0;padding:0;list-style:none}"
+               ".chk3 li{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;padding:10px 0;border-top:1px dashed #c9d6e8}"
+               ".chk3 li:first-child{border-top:0}.chk3 .use{font-size:.8rem;color:#2f5d8a;font-weight:700;padding-top:2px}"
+               ".chk3 a.buy{font-weight:700}.chk3 .d{display:block;font-size:.88rem;color:#444;margin-top:2px}"
+               ".chk3 .more{font-size:.82rem}.chk3 .foot{font-size:.78rem;color:#666;margin:8px 0 0}"
+               "@media(max-width:520px){.chk3 li{grid-template-columns:1fr}}")
+
+
+def top3_pr_box(g: dict) -> str:
+    if g["slug"] not in TOP3_PR_GUIDES:
+        return ""
+    lis = []
+    for iid, name, price, use, desc, page in TOP3_PR_ITEMS:
+        url = (f"https://minatoku8.booth.pm/items/{iid}?utm_source=github_pages&utm_medium=web"
+               f"&utm_campaign=guide_{g['slug']}&utm_content=top3_{iid}")
+        more = f' <a class="more" href="{page}">中身をくわしく見る</a>' if page else ""
+        lis.append(f'<li><span class="use">{html.escape(use)}</span><span><a class="buy" href="{html.escape(url)}" target="_blank" rel="noopener sponsored" data-pos="top3-pr">'
+                   f'{html.escape(name)}（BOOTH・{price}）</a>{more}<span class="d">{html.escape(desc)}</span></span></li>')
+    return (f'<style>{TOP3_PR_CSS}</style><section class="chk3" aria-label="チェックに使える表" data-pos="top3-pr-box">'
+            '<span class="pr-tag">PR・運営者の自作商品</span><h2>チェックを表で進めたい人へ</h2><ol>' + "".join(lis) + '</ol>'
+            '<p class="foot">このサイトの運営者がBOOTHで販売しているExcelテンプレートです。価格は2026年12月時点のもので、変わることがあります。税額や申告の要否を判定するものではありません。</p></section>')
+
+
 def render_guide_body(g: dict, theme_title: str, site_name: str = "") -> str:
     # 2026-12-01 今日やること自動4番: パンくず・FAQ・Article の構造化データ（guide_faq.py）
     import datetime
@@ -1406,12 +2160,23 @@ def render_guide_body(g: dict, theme_title: str, site_name: str = "") -> str:
     parts = [breadcrumb([("ホーム", "index.html"), (f"{theme_title}の比較", f"{g['related']}.html"),
                          (short, f"guide-{g['slug']}.html")]),
              f"<h1>{html.escape(g['title'])}</h1>", f"<p class=\"lead\">{html.escape(g['desc'])}</p>"]
-    parts.append(conclusion_box(g, theme_title))  # 自動36番: 冒頭の結論
+    parts.append(concl3_box(g))  # 自動115: BOOTH・note導線の多い年末年始3本の冒頭「この記事の結論」3行
+    parts.append(top_booth_btn(g))  # 自動46: 年末年始上位5本の冒頭にBOOTH導線ボタン
+    parts.append(today3_box(g))  # 自動104: 年末年始上位10本の「今日やる3つ」
+    parts.append(edge_btn_box(g, "top"))  # 自動121: 冒頭のボタンが弱い年末調整にBOOTH・noteボタン
+    parts.append(dec_table_box(g))  # 自動120: 上位3本の「12月中に済ませる手続き」早見表＋BOOTH・note案内ボタン
+    if g["slug"] not in CONCL3:
+        parts.append(conclusion_box(g, theme_title))  # 自動36番: 冒頭の結論
+    parts.append(top3_pr_box(g))  # 5242: 12月の準備チェックにBOOTH上位3商品（PR表記つき）
     parts.append(extra_inlinks_box(g))  # 自動2番: 被リンクの少ないガイドへの「あわせて読みたい」
     half = max(1, len(g["sections"]) // 2)
     for n, (heading, paras) in enumerate(g["sections"], 1):
+        if n == len(g["sections"]) and heading == "まとめ":
+            parts.append(search_q_box(g))  # 自動114: まとめの前に検索されやすい問いの見出し＋BOOTH・note導線文
         parts.append(f"<h2 id=\"step-{n}\">{html.escape(heading)}</h2>")  # 自動26番: HowToStep の url の行き先
         parts += [f"<p>{html.escape(p)}</p>" for p in paras]
+        if n == len(g["sections"]) - 1 and n > half:
+            parts.append(mid2_booth_box(g))  # 自動124: 上位3本の本文途中（まとめの前の見出しのあと）にBOOTH導線
         if n == half:
             if g["slug"] in GIF_BOX_GUIDES and mid_pick_id(g) == GIF_BOX_ID:
                 parts.append(gif_buy_box(g))  # 自動42番: 同じ商品の枠はGIFつき購入ボックスに置きかえる
@@ -1428,9 +2193,13 @@ def render_guide_body(g: dict, theme_title: str, site_name: str = "") -> str:
     )
     parts.append(tax_links_box(g))
     parts.append(tax_bridge_box(g))
+    from promo_box import promo_html  # 2026-12-02 自動6
+    parts.append(promo_html("guide-" + g["slug"]))
     parts.append(own_tools_box(g))
     from booth_item_pages import guide_item_box  # 2026-12-01 自動25番: BOOTH3商品の紹介ページへの内部リンクとutm付き購入ボタン
     parts.append(guide_item_box(g, "\n".join(parts)))
+    if g["slug"] in NENMATSU_TOP5:  # 2026-12-02 自動45: 年末年始ガイド上位5本の末尾に無料PDF＋BOOTH導線（悩み別・質問ページと同じ枠）
+        parts.append(__import__("check_pdf").box_html("guide-" + g["slug"]))
     # 2026-12-01 自動18番: 末尾は「関連ガイド」（テーマの近い4本・説明つき）→「よくある質問」（FAQPage）の順
     rel = related_guides(g)
     if rel:
@@ -1439,6 +2208,8 @@ def render_guide_body(g: dict, theme_title: str, site_name: str = "") -> str:
             f'<a class="card" href="guide-{r["slug"]}.html"><b>{html.escape(r["title"].split("｜")[0])}</b>'
             f'<span>{html.escape(r["desc"][:48])}{"…" if len(r["desc"]) > 48 else ""}</span></a>'
             for r in rel) + "</div>")
+    parts.append(next2_box(g))  # 自動109: 年末年始上位10本の末尾「次に読む」2本
+    parts.append(edge_btn_box(g, "end"))  # 自動121: 上位10本の末尾にBOOTH・noteボタン
     parts.append(faq_block(g))
     parts.append(article_ld(g, site_name or "暮らしの人気モノ図鑑", datetime.date.today().isoformat()))
     from guide_faq import howto_ld  # 2026-12-01 自動26番: HowTo（本文の見出しが手順）
@@ -1450,6 +2221,10 @@ def render_guide_body(g: dict, theme_title: str, site_name: str = "") -> str:
 # ページの見出し(h1)と本文は変えない。本文に書いていないこと・架空の数字は入れない。ここに無いガイドは元の title/desc を使う。
 # 2026-12-01 今日やること自動39番: 税金ガイド8本を12月〜3月の確定申告の検索語（いつから・いつまで・やり方・還付申告・e-Tax・2026年分）に合わせて直した。本文にある事実だけ使う。
 GUIDE_SEO = {
+    # 2026-12-02 今日やること自動79番: 質問型ページと検索語がかぶる2本（年末調整のやり方・医療費控除いくらから）の題名を書き分け、長すぎる帰省の題名を短くした。
+    # 2026-12-02 今日やること自動52番: 年末年始ガイド上位10本の題名・説明文を、検索語（いつまで・やり方・チェックリスト・2026/2027）を前に寄せて直した。本文にある事実だけ使う。
+    "nenmatsu-okane-tetsuzuki": ("年末年始のお金の手続き【2026】12月31日まで・銀行休み中の引き落とし・1月10日締切",
+        "年末年始のお金の手続きを締切順のチェックリストにしました。12月31日までのふるさと納税の決済と年末調整の書類、銀行が休みの12月31日〜1月3日の引き落とし・振込の注意点、1月10日必着のワンストップ特例、1月の源泉徴収票と還付申告まで確認できます。"),
     "nenmatsu-kakutei-chigai": ("年末調整と確定申告の違い｜両方必要なケースと還付申告【2026年分】",
         "年末調整と確定申告の違いを、手続きする人・時期・対象の所得で比較。2027年に確定申告も必要になるケース、確定申告でしか受けられない控除（医療費控除など）、出し忘れたときの還付申告（5年間）までまとめました。"),
     "fukugyou-kakutei-calendar": ("副業の確定申告はいつまで？12月〜3月15日のやることカレンダー【2026年分】",
@@ -1458,49 +2233,60 @@ GUIDE_SEO = {
         "会社員の副業は所得（売上－経費）が年20万円を超えると確定申告が必要です。12月に所得を合計して確かめる方法、20万円以下でも住民税の申告が要ること、医療費控除で申告するときの扱いをケース別の早見表にまとめました。"),
     "nenmatsu-iryouhi-keisan": ("医療費控除の計算方法｜還付はいくら？控除額の式と計算例【2026年分】",
         "医療費控除の控除額の式（医療費－補てん額－10万円または所得の5%）と戻る税金の目安（控除額×税率）を計算例つきでまとめました。年末調整では受けられず確定申告が要ること、セルフメディケーション税制の計算も確認できます。"),
-    "nenmatsu-chousei": ("年末調整の必要書類とやり方｜控除証明書の集め方と確定申告も必要なケース【2026年分】",
-        "年末調整の必要書類（扶養控除等申告書・保険料控除申告書・生命保険料や地震保険料の控除証明書）の集め方と進める順番、医療費控除やふるさと納税など年末調整で済まず翌年2月〜3月の確定申告が必要になるケースを会社員向けにまとめました。"),
+    "nenmatsu-chousei": ("年末調整の必要書類と書き方【2026年分】控除証明書の集め方・確定申告が必要なケース",
+        "年末調整のやり方を、扶養控除等申告書・保険料控除申告書の提出、生命保険料・地震保険料の控除証明書の集め方、家族の収入の見込みの確認の順にまとめました。医療費控除や住宅ローン控除の1年目など、年末調整では受けられず確定申告が必要なケースも確認できます。"),
     "kakutei-shinkoku-fukugyou": ("副業の確定申告のやり方｜20万円以下でも必要？帳簿とe-Taxの準備【2026年分】",
         "会社員の副業で確定申告が必要になる「所得20万円」の考え方、住民税の申告、帳簿のつけ方と家事按分、領収書の保管、スマホでのe-Tax提出（2027年2月16日〜3月15日の見込み）を順番にまとめました。無料の帳簿テンプレートもあります。"),
-    "iryouhi-koujo": ("医療費控除はいくらから？10万円の目安・家族の合算・明細書の作り方【2026年分】",
+    "iryouhi-koujo": ("医療費控除のやり方｜明細書の作り方・家族の合算・セルフメディケーション税制【2026年分】",
         "医療費控除はいくらから受けられるか（10万円または所得の5%）、家族の医療費の合算、薬代や通院の交通費、明細書の作り方、セルフメディケーション税制とのちがいをまとめました。年末調整では受けられないため確定申告の前に準備できます。"),
     "kakutei-shinkoku-2027-nittei": ("確定申告2027はいつからいつまで？期間（2月16日〜3月15日）と準備",
         "2026年分の確定申告の期間は2027年2月16日（火）〜3月15日（月）の見込みです。12月の帳簿の締め、1月に集める源泉徴収票・控除証明書、2月の申告書作成とe-Tax提出、3月15日までの納付を月ごとにまとめました。"),
-    "furusato": ("ふるさと納税 年末の駆け込み前に確認｜上限額の目安・届く時期・ワンストップ特例",
-                 "ふるさと納税を年末に申し込む前に確認したい、控除上限額の目安、返礼品の届く時期と保存方法、ワンストップ特例の手続きと確定申告とのちがいをまとめました。"),
-    "furusato-shimekiri": ("ふるさと納税はいつまで？12月31日の締切と年内に間に合う支払い方法【2026年】",
-                           "ふるさと納税を2026年分として間に合わせるには、12月31日までに決済を終えることが基本です。締切に強い支払い方法、自治体ごとの受付終了、駆け込みで選びやすい返礼品、1月10日必着のワンストップ特例申請までを順番にまとめました。"),
-    "nenmatsu-junbi": ("年末年始のやることリスト｜おせち予約・ふるさと納税・大掃除を締切順に",
-                       "年末年始の準備を、おせちやお取り寄せの注文、ふるさと納税の寄附、大掃除、お正月の備えまで締切が早いものから順に並べ、やることリストとして進められるようにまとめました。"),
+    "furusato": ("ふるさと納税 年末の駆け込みで確認する3つ｜上限額の目安・届く時期・ワンストップ特例",
+        "ふるさと納税を年末に駆け込みで申し込む前に確認したい3つ（自己負担2,000円で済む上限額の目安、返礼品の届く時期と冷凍庫の空き、5自治体以内・1月10日必着のワンストップ特例）をまとめました。確定申告が必要になる場合も確認できます。"),
+    "furusato-shimekiri": ("ふるさと納税はいつまで？2026年分は12月31日の決済まで｜間に合う支払い方法と注意点",
+        "ふるさと納税の2026年分の締切は12月31日で、申し込んだ日ではなく決済が終わった日で決まります。クレジットカードなど年末の駆け込みに強い支払い方法、銀行振込の注意点、自治体ごとの早い受付終了、ワンストップ特例の1月10日必着までまとめました。"),
+    "nenmatsu-junbi": ("年末年始やることリスト【2026】締切順｜おせち予約・ふるさと納税・大掃除・買い置き",
+        "年末年始の準備でやることを締切順のリストにしました。おせち・お取り寄せの予約締切、ふるさと納税は12月31日まで（ワンストップ特例は1月10日必着）、大掃除は場所ごとに日を分ける、お店の休みに備えた水やトイレットペーパーの買い置きまで確認できます。"),
     # 2026-12-01 今日やること自動28番: 閲覧0件のため12月の検索候補語（年賀状 いつまで 2027・お歳暮 いつまで・大掃除 やり方・おせち 通販 2027・クリスマスプレゼント 彼女/彼氏）に合わせた5本
-    "oosouji": ("大掃除のやり方と順番のコツ｜やる場所リストの作り方と換気扇・お風呂の汚れの落とし方",
-               "大掃除を効率よく終わらせるやり方を、やる場所リストの書き出し、上から下・奥から手前の順番、換気扇やコンロの油汚れのつけ置き、お風呂のカビ・水あかの注意点、家族での分担まで順番にまとめました。一人暮らしの部屋にも使えます。"),
-    "nengajo": ("年賀状2027はいつまでに出す？元日に届く投函の目安と準備の段取り（作り方・宛名）",
-               "年賀状2027を元日に届けるには、日本郵便が毎年案内する投函の目安までに出すのが基本です。送る相手と枚数の決め方、手書き・自宅印刷・印刷サービスの選び方、宛名の住所録づくりまで、準備の段取りを順番にまとめました。"),
-    "oseibo": ("お歳暮はいつまでに贈る？時期と予算の決め方・のしの書き方・喜ばれる品物",
-              "お歳暮を贈る時期は地域で少しちがうため、相手の地域の習わしを確認するのが基本です。時期を過ぎたときの「御年賀」「寒中御見舞」への切りかえ、相手との関係で決める予算、日持ちと人数で選ぶ品物、のしの表書きまで順番にまとめました。"),
-    "osechi-gourmet": ("おせち通販2027の選び方｜人数・冷凍か冷蔵か・届く日と解凍時間で失敗しない",
-                      "おせち2027を通販で予約するときに確認したい、◯人前と品数・量の見方、冷凍と冷蔵のちがいと解凍にかかる時間、冷凍庫に入る大きさ、12月30日・31日着など届く日の選び方をまとめました。カニなどのお取り寄せグルメにも使えます。"),
-    "kisei-mochimono": ("帰省の持ち物チェックリスト｜年末年始に忘れやすいものとモバイルバッテリーの機内持ち込み", None),
-    "denki-dai": ("冬の電気代を節約する暖房の使い方｜エアコンの設定温度と電気毛布の組み合わせ", None),
-    "ashimoto-danbou": ("在宅ワークの足元の冷え対策｜足元ヒーター・電気ひざ掛けの選び方", None),
-    "ketsuro": ("窓の結露対策｜湿度の目安・換気のしかた・毎朝のふき取りのコツ", None),
-    "rolling-stock": ("ローリングストックのやり方｜水・食料・日用品の備蓄を無理なく回すコツ", None),
-    "bousai-set": ("防災セットの選び方｜人数・必要な中身・置き場所で選ぶポイント", None),
+    "oosouji": ("大掃除のやり方と順番【年末】やる場所リスト・換気扇の油汚れ・お風呂のカビの落とし方",
+        "年末の大掃除のやり方を順番どおりにまとめました。やる場所リストを書き出して日を分ける、上から下・奥から手前に進める、換気扇やコンロの油汚れはつけ置き、お風呂のカビ・水あかは換気して洗剤を混ぜない、家族での分担まで。一人暮らしの部屋にも使えます。"),
+    "nengajo": ("年賀状2027はいつまでに出す？元日に届く投函の目安と準備（枚数・印刷・宛名）",
+        "年賀状2027を元日に届けるための投函の目安は、日本郵便が毎年案内します。送る相手と枚数の決め方、喪中のはがきが届いた人の確認、手書き・自宅印刷・印刷サービスの選び方、表計算ソフトで作る宛名の住所録まで、準備の段取りを順番にまとめました。"),
+    "oseibo": ("お歳暮はいつまでに贈る？時期・予算・のしの書き方と、遅れたときの御年賀・寒中御見舞",
+        "お歳暮を贈る時期は地域で少しちがうため、相手の地域の習わしを確認するのが基本です。時期を過ぎたときの「御年賀」「寒中御見舞」への切りかえ、相手との関係で決める予算、日持ちと人数で選ぶ品物、のしの表書き「御歳暮」と名入れまで順番にまとめました。"),
+    "osechi-gourmet": ("おせち通販2027の選び方｜予約前に確認する人数・冷凍か冷蔵か・届く日と解凍時間",
+        "おせち2027を通販で予約する前に確認したい、◯人前の品数と量の見方、冷凍と冷蔵のちがい、冷蔵庫での解凍に丸1日ほどかかるものがあること、冷凍庫に入る大きさ、12月30日・31日着など届く日と予約の締切をまとめました。カニなどのお取り寄せにも使えます。"),
+    "kisei-mochimono": ("帰省の持ち物チェックリスト【年末年始】忘れやすいもの・子連れ・モバイルバッテリー",
+        "年末年始の帰省・旅行の持ち物チェックリストです。忘れやすい常備薬・保険証やマイナンバーカード・充電器、子連れの帰省のまとめ方、モバイルバッテリーは預け荷物に入れず機内に持ち込むこと、容量表示（WhやmAh）の確認、日持ちするおみやげまでまとめました。"),
+    "denki-dai": ("冬の電気代 節約のコツ｜エアコンの設定温度・加湿・電気毛布の組み合わせで暖房費を抑える",
+        "冬の電気代を節約するコツを、エアコンの設定温度とフィルターのお手入れ、湿度を上げて暖かく感じる工夫、電気毛布やひざ掛けで体の近くを温める組み合わせの順にまとめました。暖房費を抑えたい人向けです。"),
+    "ashimoto-danbou": ("足元が寒い・冷える対策｜在宅ワークの足元ヒーター・電気ひざ掛け・足温器の選び方",
+        "エアコンをつけても足元が寒い・冷えるときの対策を、お金をかけない工夫から順にまとめました。在宅ワーク向けのパネルヒーター・電気ひざ掛け・足温器のちがいと選ぶポイント、使うときの注意も確認できます。"),
+    "ketsuro": ("窓の結露対策｜原因と湿度の目安・換気のしかた・朝のふき取りのコツ（加湿しすぎない）",
+        "冬に窓がびっしょりぬれる結露の原因と対策をまとめました。加湿しすぎないための湿度の目安、換気と空気の流れのつくり方、加湿器の置き場所、できてしまった結露を朝のうちにふき取るコツまで確認できます。"),
+    "rolling-stock": ("ローリングストックのやり方｜何をどれだけ備える？水・食料・日用品の備蓄リストと続けるコツ",
+        "ローリングストックとは、ふだん使う水・食料・日用品を少し多めに買い、使ったら買い足して備えるやり方です。何を備えるかの備蓄リストと、はじめ方、無理なく続けるためのコツをまとめました。防災の備えに。"),
+    "bousai-set": ("防災セットは何が必要？中身リストと選び方｜家族の人数・置き場所・買ったあとの備え",
+        "防災セットに何が必要かを、水・食料・トイレ・明かりの中身リストと家族の人数で確認できます。持ち出しやすさと置き場所、買ったあとに足しておきたいもの、中身の入れかえまで選び方のポイントをまとめました。"),
     "christmas-gift": ("クリスマスプレゼントの選び方｜彼女・彼氏・家族など相手との関係と予算で失敗しない",
                       "クリスマスプレゼントを、彼女・彼氏・家族・友人・職場の人など相手との関係と予算、お菓子や入浴剤などの消えものか形に残るものか、通販の到着日とラッピングの確認で選ぶポイントをまとめました。"),
     # 2026-12-01 今日やること自動2番: 被リンク最少3本（christmas-gift 6・nengajo 7・denki-mofu 8）の h1・冒頭文を検索語に合わせ、EXTRA_INLINKS で各3本の内部リンクを足した
     "denki-mofu": ("電気毛布の選び方｜掛け・敷き・兼用の違いと丸洗い・タイマー・低温やけどを防ぐ使い方",
                    "電気毛布を、掛ける・敷く・掛け敷き兼用のどれにするか、コントローラーを外して丸洗いできるか、温度調節とタイマーの有無で選ぶポイントと、低温やけどや故障を防ぐ安全な使い方をまとめました。"),
     "gaming-chair": ("在宅ワークの椅子の選び方｜腰への負担を減らす座面・背もたれ・ひじ掛け", None),
-    "kashitsuki": ("加湿器の選び方｜スチーム式・気化式・超音波式・ハイブリッド式の違いとお手入れ", None),
+    "kashitsuki": ("加湿器の選び方｜スチーム式・気化式・超音波式・ハイブリッド式どれがいい？電気代とお手入れ",
+        "加湿器はどれがいい？スチーム式・気化式・超音波式・ハイブリッド式の4つの方式のちがいを、続けられるお手入れ、電気代と置き場所、部屋の広さに合った加湿量の3つのポイントで比べました。冬の乾燥対策に。"),
     "mineral-water": ("ミネラルウォーターの選び方｜2Lか500mlか・軟水と硬水・箱買いの置き場所", None),
-    "mobile-battery": ("モバイルバッテリーの選び方｜容量（mAh）・出力・PSEマークの確認ポイント", None),
-    "pillow": ("枕の選び方｜寝る姿勢に合う高さ・かたさ・素材の見分け方", None),
+    "mobile-battery": ("モバイルバッテリーの選び方｜容量（mAh）は何回分？出力・ケーブル・重さとPSEマーク",
+        "モバイルバッテリーの容量（mAh）でスマホを何回充電できるかの考え方、充電の速さ（出力）とケーブルの種類、持ち歩きやすい重さで選ぶポイントをまとめました。安全に使うためのPSEマークの確認も載せています。"),
+    "pillow": ("枕の選び方｜合わない枕の見直し方 寝る姿勢に合う高さ・かたさ・素材と洗える枕",
+        "枕が合わないと感じたときの見直し方を、仰向け・横向きなど寝る姿勢に合う高さ、かたさと素材のちがい、洗えるかどうかやお手入れのしやすさの順にまとめました。肩こりが気になる人の枕選びにも使えます。"),
     "protein": ("プロテインの選び方｜ホエイとソイの違い・飲みやすい味・1杯あたりの価格", None),
-    "robot-cleaner": ("ロボット掃除機の選び方｜間取り・段差・水拭き・自動ゴミ収集で比べる", None),
+    "robot-cleaner": ("ロボット掃除機の選び方｜段差・部屋の広さ・水拭き・自動ゴミ収集で後悔しないポイント",
+        "ロボット掃除機で後悔しないために、部屋の広さと段差、水拭き機能と自動ゴミ収集ステーションの有無、アプリでの操作、お手入れのしやすさと置き場所で選ぶポイントをまとめました。購入前の確認に使えます。"),
     "suitopo": ("水筒の選び方｜容量・飲み口・保温保冷・洗いやすさで比べるポイント", None),
-    "toilet-paper": ("トイレットペーパーの選び方｜シングルとダブルの違い・長巻き・1mあたりの価格", None),
+    "toilet-paper": ("トイレットペーパーの選び方｜シングルとダブルどっちがお得？長巻きと1mあたりの価格で比較",
+        "トイレットペーパーはシングルとダブルどっちがお得かを、1mあたりの価格で比べる方法と、交換の回数を減らせる長巻きタイプ、まとめ買いの置き場所で選ぶポイントをまとめました。買い置きの見直しに使えます。"),
 }
 
 

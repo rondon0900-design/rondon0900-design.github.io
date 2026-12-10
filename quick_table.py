@@ -33,6 +33,11 @@ CSS = """
 .quick-table th,.quick-table td{border:1px solid #e3e3e3;padding:8px;text-align:left;vertical-align:top}
 .early-table{margin:12px 0 16px}.early-table h2{font-size:1.05rem;margin:0 0 4px}.early-table p{font-size:.85rem;color:#444;margin:0 0 6px}
 .qt-early{min-width:0}.qt-early td[data-pos] a{margin:2px 0}.quick-table .qt-amz{background:#ff9900;color:#111}
+.pick3{background:#fff;border:1px solid #f0c9a0;border-radius:10px;padding:12px 16px;margin:12px 0}.pick3 h2{font-size:1.05rem;margin:0 0 6px}
+.pick3 ol{margin:0;padding-left:1.4em}.pick3 li{padding:4px 0;font-size:.9rem;line-height:1.6}.pick3 li b{display:block;color:#b12704}.pick3 li span{color:#333}
+.pick3-go{margin:8px 0 0;font-size:.88rem}.pick3-go a{font-weight:700;color:#0b57d0}
+.pick3-more{font-size:.8rem;color:#0b57d0;white-space:nowrap}.pick3-links{margin:6px 0 0;font-size:.82rem;display:flex;flex-wrap:wrap;gap:4px 14px}.pick3-links a{color:#0b57d0}
+.qt-early .qt-btn{padding:8px 12px;font-size:.85rem;min-height:20px}
 .quick-table thead th{background:#f3f3f3}.quick-table .qt-btn{display:inline-block;background:#bf0000;color:#fff;border-radius:14px;padding:4px 10px;font-size:.8rem;text-decoration:none;white-space:nowrap}
 """
 
@@ -42,15 +47,25 @@ CSS = """
 NEXT = {
     "christmas-gift": ("guide-christmas-gift", "osechi-gourmet", "guide-oseibo"),
     "osechi-gourmet": ("guide-osechi-gourmet", "christmas-gift", "guide-nenmatsu-junbi"),
-    "denki-mofu": ("guide-denki-mofu", "kashitsuki", "guide-ashimoto-danbou"),
-    "kashitsuki": ("guide-kashitsuki", "denki-mofu", "guide-ketsuro"),
-    "bousai-set": ("guide-bousai-set", "denki-mofu", "guide-mineral-water"),
+    "denki-mofu": ("guide-denki-mofu", "ashimoto-heater", "kashitsuki"),  # 12/02 自動136: 新しい足元ヒーターへ
+    "kashitsuki": ("guide-kashitsuki", "kashitsuki-teire", "ketsuro"),  # 12/02 自動136: 新しい結露対策へ
+    "bousai-set": ("guide-bousai-set", "teiden-danbou", "guide-mineral-water"),
     # 2026-12-01 自動27番: 人気5ページにも「次に読む記事」
     "furusato": ("guide-furusato-shimekiri", "guide-furusato", "osechi-gourmet"),
     "mobile-battery": ("guide-mobile-battery", "bousai-set", "guide-rolling-stock"),
     "pillow": ("guide-pillow", "denki-mofu", "guide-ashimoto-danbou"),
     "robot-cleaner": ("guide-robot-cleaner", "guide-oosouji", "kashitsuki"),
     "protein": ("guide-protein", "suitopo", "mineral-water"),
+    # 2026-12-02 自動136: 「次に読む」が無かった比較ページ6本（新しい結露・足元ヒーターを含む）
+    "gaming-chair": ("guide-gaming-chair", "ashimoto-heater", "pillow"),
+    "mineral-water": ("guide-mineral-water", "bousai-set", "protein"),
+    "suitopo": ("guide-suitopo", "protein", "mineral-water"),
+    "toilet-paper": ("guide-toilet-paper", "bousai-set", "mineral-water"),
+    "ketsuro": ("guide-ketsuro", "kashitsuki", "denki-mofu"),
+    "ashimoto-heater": ("guide-ashimoto-danbou", "denki-mofu", "gaming-chair"),
+    # 2026-12-02 自動138: 悩み別2本
+    "teiden-danbou": ("guide-bousai-set", "mobile-battery", "guide-rolling-stock"),
+    "kashitsuki-teire": ("guide-kashitsuki", "ketsuro", "guide-denki-dai"),
 }
 
 
@@ -69,7 +84,7 @@ def end_item_html(slug: str, items: list) -> str:
         btns += f'<a class="btn" href="{e(url)}" rel="sponsored noopener" target="_blank">楽天市場で見る<small>広告</small></a>'
     if amz:
         btns += f'<a class="btn btn-amz" href="{e(amz)}" rel="sponsored noopener" target="_blank">Amazonで見る<small>広告</small></a>'
-    return ('<section class="end-item" id="end-item"><h2>迷ったらこのページの1位</h2>'
+    return ('<section class="end-item" id="end-item"><h2>' + ("迷ったら、まず手に取りやすい価格の候補1から" if slug in ("teiden-danbou", "kashitsuki-teire") else "迷ったらこのページの1位") + '</h2>'
             f'<p>{e(str(it.get("name") or it.get("title") or ""))[:80]}</p>'
             f'<div class="btn-row" data-pos="end-item">{btns}</div></section>')
 
@@ -117,6 +132,87 @@ def next_read_html(slug: str) -> str:
 # 2026-12-01 自動25番: 比較早見表を冒頭まとめのすぐ下（候補の詳しい説明より前）に出すページ。
 # 閲覧データがまだ0件のため、12月にいちばん見られやすい christmas-gift から始める。
 TABLE_FIRST = ("christmas-gift",)
+# 2026-12-01 自動40番: 人気5ページ（NEXT の自動27番の5つ）にも、冒頭に「選び方3つ」＋比較早見表を出す
+POP5 = ("furusato", "mobile-battery", "pillow", "robot-cleaner", "protein")
+TABLE_FIRST = TABLE_FIRST + POP5
+# 2026-12-02 自動7番: クリック0の上位3ページの残り2つも、早見表と直下の最安ボタンを冒頭へ（以前は約25,000字目）
+TABLE_FIRST = TABLE_FIRST + ("osechi-gourmet", "denki-mofu")
+# 2026-12-02 自動138: 悩み別2本も早見表を冒頭へ
+TABLE_FIRST = TABLE_FIRST + ("teiden-danbou", "kashitsuki-teire")
+
+# 選び方3つ（買う前に自分で確かめること。商品の性能の断定や順位はつけない。候補の特徴は商品名にあることだけ）
+POINTS3 = {
+    # 2026-12-02 自動4番: 3つめの値は、その項目をくわしく書いたガイドの見出しへの内部リンク
+    "furusato": [
+        ("控除の上限額の中で選ぶ", "年収や家族構成で上限が変わります。各ふるさと納税サイトのシミュレーションで先に確かめると、自己負担2,000円をこえる失敗を防げます。", "guide-furusato.html#step-1"),
+        ("年内の控除なら12月31日までに決済", "その年の控除に入るのは、12月31日までに決済まで済ませた寄附です。返礼品が届くのは年明けでもかまいません。", "guide-furusato-shimekiri.html"),
+        ("冷凍庫の空きと届く時期", "表の5候補は海産物・肉・ハンバーグ・果物です。冷凍品は冷凍庫に入るか、果物は届く季節（配送月）を確かめてください。", "guide-furusato.html#step-2"),
+    ],
+    "mobile-battery": [
+        ("容量はスマホ1〜2回分の10000mAhが目安", "表の5候補はどれも10000mAhです。持ち歩く重さと、何回充電したいかで決めます。", "guide-mobile-battery.html#step-1"),
+        ("出力（W数）とケーブル", "スマホの急速充電に合うW数か、ケーブル内蔵・MagSafe対応など使い方に合う形かを商品名と販売ページで見くらべてください。", "guide-mobile-battery.html#step-2"),
+        ("PSEマークと持ち歩きのルール", "国内で売れるモバイルバッテリーにはPSEマークが必要です。飛行機では預け荷物に入れられないので、機内持ちこみで使う前提で選びます。", "guide-mobile-battery.html#step-3"),
+    ],
+    "pillow": [
+        ("寝る姿勢で高さを決める", "仰向けが多いなら低め、横向きが多いなら肩の高さに合うやや高めが基本です。", "guide-pillow.html#step-1"),
+        ("高さを調整できるか", "合わなかったときに直せるよう、高さ調整シートなどで変えられるかを確かめます（候補3は商品名に高さ調整シート付とあります）。", "guide-pillow.html#step-2"),
+        ("洗えるか・素材", "毎日使うものなので、丸洗いできるか、低反発・高反発など好みの素材かで選びます（候補1は商品名に丸洗い可能とあります）。", "guide-pillow.html#step-3"),
+    ],
+    "robot-cleaner": [
+        ("ゴミ捨ての手間を減らすか", "自動ゴミ収集ステーション付きなら、本体のゴミを毎回捨てる手間が減ります。", "guide-robot-cleaner.html#step-2"),
+        ("水拭きが要るか", "フローリングの皮脂汚れも任せたいなら、吸引と水拭きの両方ができるモデルを選びます。", "guide-robot-cleaner.html#step-2"),
+        ("家具の下の高さと段差", "ソファやベッドの下にもぐれる高さか、部屋の段差を越えられるかを販売ページの寸法で確かめてください。", "guide-robot-cleaner.html#step-1"),
+    ],
+    "protein": [
+        ("1食あたりの値段で比べる", "袋の値段だけでなく、値段÷食数で比べると大袋とのちがいがわかります。", "guide-protein.html#step-3"),
+        ("はじめては1kgで味を試す", "続けられる味かどうかが一番大事です。合えば大袋（3kgなど）に切りかえるとむだが少なくなります。", "guide-protein.html#step-2"),
+        ("目的に合う種類か", "運動後の補給ならホエイ、食事の置きかえも考えるならオールインワンなど、目的に合う種類を選びます。", "guide-protein.html#step-1"),
+    ],
+    # 2026-12-02 自動4番: 季節の5ページにも「選び方3つ」（商品の性能の断定・順位・架空の数字は書かない）
+    "christmas-gift": [
+        ("先に予算を決める", "家族・恋人・友人・職場など相手との関係で、出せる金額の上限を先に決めると候補をしぼれます。", "guide-christmas-gift.html#step-1"),
+        ("消えものか、形に残るものか", "相手の好みがわからないときは、お菓子や入浴剤など使ってなくなるものが外れにくいです。", "guide-christmas-gift.html#step-2"),
+        ("12月24日までに届くか", "配送日の指定ができるか、ラッピングやのしに対応しているか、相手の家へ直接送れるかを販売ページで確かめてください。", "guide-christmas-gift.html#step-3"),
+    ],
+    "osechi-gourmet": [
+        ("人数に合う量か", "何人で、何回に分けて食べるかを先に決めます。カニは殻つきか、むき身（ポーション）かで食べやすさが変わります。", "guide-osechi-gourmet.html#step-1"),
+        ("冷凍か冷蔵か・冷凍庫の空き", "冷凍品は届いてから解凍の時間がかかります。冷凍庫に入る大きさかも先に見ておきます。", "guide-osechi-gourmet.html#step-2"),
+        ("届く日と申し込みの締め切り", "年末は配送日の指定と受付の締め切りが早めに来ます。販売ページの受付期限と届く日を確かめてから申しこんでください。", "guide-osechi-gourmet.html#step-3"),
+    ],
+    "denki-mofu": [
+        ("敷く・掛ける・ひざ掛けを決める", "寝るときに下に敷くのか、上に掛けるのか、デスクで使うのかで合う形と大きさが変わります。", "guide-denki-mofu.html#step-1"),
+        ("丸洗いできるか", "肌に直接ふれるものなので、コントローラーを外して丸洗いできるかを確かめると清潔に使えます。", "guide-denki-mofu.html#step-2"),
+        ("温度調節とタイマー", "低温やけどや切り忘れを防ぐため、温度を細かく変えられるか、切タイマーがあるかを販売ページで見てください。", "guide-denki-mofu.html#step-3"),
+    ],
+    "kashitsuki": [
+        ("お手入れを続けられる方式か", "スチーム式・気化式・超音波式・ハイブリッド式で、お手入れの手間がちがいます。続けられる方式を選びます。", "guide-kashitsuki.html#step-2"),
+        ("電気代と置き場所", "ヒーターを使う方式は電気代が上がりやすく、吹き出し口が熱くなるものもあります。置く場所と合わせて考えます。", "guide-kashitsuki.html#step-3"),
+        ("部屋の広さに合う加湿量か", "販売ページの「適用床面積（木造・プレハブ洋室）」を見て、使う部屋の広さに合うものを選んでください。", "guide-kashitsuki.html#step-4"),
+    ],
+    "bousai-set": [
+        ("家族の人数分がそろうか", "1人用・2人用などセットの人数を、家族の人数に合わせます。足りない分は買い足します。", "guide-bousai-set.html#step-1"),
+        ("水・食料・トイレの中身", "最低3日分の水と食料、簡易トイレが入っているかを中身の一覧で確かめます。足りないものは別に用意します。", "guide-bousai-set.html#step-2"),
+        ("持ち出しやすさと置き場所", "背負える重さか、玄関など持ち出しやすい場所に置けるかを考えます。保存期限も販売ページで見ておきます。", "guide-bousai-set.html#step-3"),
+    ],
+}
+
+
+def pick3_html(slug: str, kw: str, go: str = "#hayami") -> str:
+    """選び方3つの要約ボックス。各項目に、くわしく書いたガイドの見出しへの内部リンクをつける。"""
+    pts = POINTS3.get(slug)
+    if not pts:
+        return ""
+    e = html.escape
+    lis = "".join(
+        f'<li><b>{e(a)}</b><span>{e(b)}</span>'
+        + (f' <a class="pick3-more" href="{e(u)}">くわしく</a>' if u else "") + "</li>"
+        for a, b, *rest in pts for u in [(rest[0] if rest else "")])
+    go_txt = "下の早見表で楽天の価格を見る" if go == "#hayami" else "下の候補一覧で楽天の価格を見る"
+    guide = f"guide-{slug}.html"
+    return (f'<div class="pick3" id="erabikata3"><h2>{e(kw)}の選び方3つ</h2><ol>{lis}</ol>'
+            f'<p class="pick3-go"><a href="{go}">3つを決めたら、{go_txt}</a></p>'
+            f'<p class="pick3-links"><a href="{guide}">{e(kw)}の選び方ガイド（全部読む）</a>'
+            f'<a href="#season-check">選び方チェック表で確かめる</a><a href="#faq">よくある質問</a></p></div>')
 
 
 def early_table_html(slug: str, kw: str, items: list, live: bool) -> str:
@@ -138,11 +234,61 @@ def early_table_html(slug: str, kw: str, items: list, live: bool) -> str:
         rows.append(f'<tr><th>{no}</th><td>{e(it.get("name", ""))}</td><td>{p}</td>{rev}'
                     f'<td data-pos="table-{i}">{btn}</td></tr>')
     rh = "<th>評価</th>" if has_rev else ""
-    return (f'<section class="early-table" id="hayami"><h2>{e(kw)}の比較早見表（{len(items)}候補）</h2>'
+    p3 = pick3_html(slug, kw, "#hayami")  # 2026-12-01 自動40番: 表の前に「選び方3つ」（12/02 自動4番: 内部リンクつき）
+    return (p3 + f'<section class="early-table" id="hayami"><h2>{e(kw)}の比較早見表（{len(items)}候補）</h2>'
             f'<p>予算から選べるように、候補を価格の目安と一緒に1つの表にまとめました。価格は掲載時点の目安で、変わることがあります。'
             f'くわしい説明は<a href="#rank">下の候補一覧</a>にあります。<small>（ボタンは広告リンクです）</small></p>'
             f'<div class="quick-table-wrap"><table class="quick-table qt-early"><thead><tr><th></th><th>商品</th><th>価格の目安</th>{rh}<th>販売ページ</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div></section>')
+
+
+# 2026-12-01 自動49番: 上位10ページに「合う人・合わない人」の判定ボックス（商品の性能はうたわず、使い方で分ける）
+FIT = {
+    "christmas-gift": (["相手の好みがはっきりしない（消えもののお菓子・コスメが無難）", "当日までに届けたい（配送日指定を使う）"],
+                       ["相手が欲しい物を決めている（本人に聞くほうが確実）", "家電は相手の家の置き場所が分からないとき"]),
+    "osechi-gourmet": (["年末に料理の時間を減らしたい", "冷凍庫に段重・カニが入る空きがある"],
+                       ["冷凍庫がいっぱい（冷蔵おせちか小さめを選ぶ）", "年末に家を空ける（受け取り日が合わない）"]),
+    "denki-mofu": (["部屋全体より体だけ温めたい", "寝る前・在宅の足元だけ寒い"],
+                   ["低温やけどが心配で一晩中つけたい（タイマー必須）", "部屋全体を暖めたい（エアコン等が向く）"]),
+    "kashitsuki": (["朝のどの乾燥・肌の乾燥が気になる", "毎日タンクの水を入れ替えられる"],
+                   ["お手入れの時間がまったく取れない", "窓の結露がすでに多い部屋"]),
+    "bousai-set": (["何をそろえればいいか分からない（まとめて備えたい）", "家族の人数分を一度に用意したい"],
+                   ["すでに水・食料・トイレを備えている（足りない物だけ買う）", "持病の薬など個別の物が中心（自分で用意が必要）"]),
+    "furusato": (["年内に寄付して控除を受けたい", "肉・魚・果物など普段も使う物を選びたい"],
+                 ["控除の上限額をまだ確かめていない（先にシミュレーション）", "冷凍庫に空きがない（届く時期と量を確認）"]),
+    "mobile-battery": (["外でスマホの電池が1日もたない", "かばんを軽くしたい（10000mAh前後）"],
+                       ["ノートPCも充電したい（出力W数の大きい物が要る）", "飛行機に多く持ち込みたい（容量の上限を確認）"]),
+    "pillow": (["朝起きると首や肩が重い", "今の枕が高すぎる・低すぎると感じる"],
+               ["痛みやしびれが続いている（先に病院へ）", "寝返りが多く素材の好みが強い（店で試すと安心）"]),
+    "robot-cleaner": (["床に物が少なく毎日掃除する時間がない", "ペットの毛やほこりが気になる"],
+                      ["床に物やコードが多い（片づけが先）", "段差やラグが多い部屋（越えられる高さを確認）"]),
+    "protein": (["食事だけでたんぱく質が足りないと感じる", "運動のあとに手軽にとりたい"],
+                ["腎臓などで食事の指導を受けている（医師に相談）", "牛乳でお腹がゆるくなる（ソイなど別の種類）"]),
+    # 2026-12-02 自動138: 悩み別2本
+    "teiden-danbou": (["オール電化で、停電すると暖房がなくなる", "防災セットはあるが、寒さへの備えがない"],
+                      ["換気できない部屋で火を使うつもり（湯たんぽ・寝袋を選ぶ）", "石油ストーブ禁止の集合住宅（管理規約を先に確認）"]),
+    "kashitsuki-teire": (["フィルター洗いが続かず、加湿器をしまいこんでいる", "ぬめり・においが気になって使うのをやめた"],
+                         ["電気代をいちばん小さくしたい（気化式が向く）", "小さい子ども・ペットが吹き出し口に触れそう（置き場所を先に確認）"]),
+}
+
+
+def fit_html(slug: str, kw: str) -> str:
+    if slug not in FIT:
+        return ""
+    e = html.escape
+    ok, ng = FIT[slug]
+    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    return (f'<section class="fit-box" id="fit"><h2>{e(kw)}が合う人・合わない人</h2><div class="fit-cols">'
+            f'<div class="fit-ok"><b>合う人</b><ul>{li(ok)}</ul></div>'
+            f'<div class="fit-ng"><b>合わない・先に確かめたい人</b><ul>{li(ng)}</ul></div></div></section>')
+
+
+CSS += """
+.fit-box{margin:16px 0}.fit-box h2{font-size:1.05rem;margin:0 0 6px}.fit-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fit-ok,.fit-ng{border-radius:10px;padding:10px 12px;font-size:.9rem}.fit-ok{background:#effaf3;border:1px solid #b9e4c8}
+.fit-ng{background:#fff5f2;border:1px solid #f3c9bd}.fit-box ul{margin:6px 0 0;padding-left:1.2em}.fit-box li{padding:2px 0}
+@media(max-width:600px){.fit-cols{grid-template-columns:1fr}}
+"""
 
 
 def quick_html(slug: str, kw: str, items: list, live: bool) -> str:

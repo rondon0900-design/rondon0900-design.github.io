@@ -232,7 +232,7 @@ def build_free_pages(render, docs: Path, site_name: str) -> list[str]:
         n = page_name(f["slug"])
         # 2026-12-01 自動12番: 「〇〇 エクセル テンプレート 無料」で探す人向けに言い方をそろえる
         use = FREE_USE.get(f["slug"], "副業の管理に")
-        render(docs / n, f"{f['name']} 無料テンプレート（Excel・登録不要）｜完全版との違い｜{site_name}",
+        render(docs / n, f"{f['name']} 無料テンプレート（Excel・登録不要）｜{site_name}",
                f"{f['name']}の無料テンプレート（Excel・1シート）を登録不要でダウンロードできます。{use}使えます。完全版（{f['price']:,}円・{DETAIL[f['slug']]['sheets']}シート）との違いも比較表で説明します。",
                render_body(f))
         names.append(n)

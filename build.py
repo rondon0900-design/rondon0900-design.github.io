@@ -91,8 +91,9 @@ PAGE = Template("""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SBSFC85H83');</script>
 <!-- 12/01 自動42番: BOOTHへのリンクのクリックを utm 別に数える（GA4 イベント booth_click） -->
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="booth.pm"]');if(!a)return;try{var u=new URL(a.href),q=u.searchParams;gtag('event','booth_click',{link_url:u.origin+u.pathname,utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
-<!-- 12/01 自動1番: 楽天・Amazonの広告リンクのクリックをページ別・置き場所別に数える（GA4 イベント aff_click）。楽天のレポートはページ別に分かれないため -->
-<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="rakuten.co.jp/hgc/"],a[href*="amazon.co.jp"],a[href*="amzn.to"]');if(!a)return;try{var s=/rakuten/.test(a.href)?'rakuten':'amazon',w=a.closest('[data-pos]');gtag('event','aff_click',{store:s,link_pos:w?w.getAttribute('data-pos'):'other',link_text:(a.innerText||'').slice(0,40),page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="note.com/"]');if(!a)return;try{var u=new URL(a.href),q=u.searchParams,w=a.closest('[data-pos]');gtag('event','note_click',{link_url:u.origin+u.pathname,utm_campaign:q.get('utm_campaign')||'',utm_content:q.get('utm_content')||'',link_pos:w?w.getAttribute('data-pos'):'other',page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
+<!-- 12/01 自動1番: 楽天・Amazonの広告リンクのクリックをページ別・置き場所別に数える（GA4 イベント aff_click）。楽天のレポートはページ別に分かれないため。12/01 自動42番: 楽天リンクの行き先の utm_campaign / utm_content も送る（rakuten_utm.py） -->
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="rakuten.co.jp/hgc/"],a[href*="amazon.co.jp"],a[href*="amzn.to"]');if(!a)return;try{var s=/rakuten/.test(a.href)?'rakuten':'amazon',w=a.closest('[data-pos]'),d=new URL(a.href).searchParams.get('pc'),g=function(k){try{return d?new URL(d).searchParams.get(k)||'':''}catch(y){return ''}};gtag('event','aff_click',{store:s,link_pos:w?w.getAttribute('data-pos'):'other',link_text:(a.innerText||'').slice(0,40),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),page_path:location.pathname,transport_type:'beacon'});}catch(x){}},true);</script>
 </head><body>
 <header><a href="{{ base }}index.html" class="logo">{{ site }}</a></header>
 <main>
@@ -107,6 +108,7 @@ PAGE = Template("""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 THEME = Template("""<h1>{{ ((t.seo or {}).h1 or "")|replace("5選", "%d選" % items|length) or (t.title ~ (" 人気ランキング" if live else " おすすめ候補") ~ "・比較") }}</h1><p class="lead">{{ t.lead }}</p>
 {{ kw_answer }}
 {% if summary %}{{ summary }}{% elif guide %}<p class="pr"><a href="guide-{{ t.slug }}.html">選び方のポイントを先に読む → {{ guide.title }}</a></p>{% endif %}
+{{ btn3_top }}
 {{ early_table }}
 <h2 class="rank-h" id="rank">{{ (t.seo or {}).kw or t.title }}のおすすめ{{ items|length }}選を楽天市場・Amazonで比較</h2>
 <p class="cta-guide">気になる候補は、下のボタンから販売ページへ進めます。Amazonと楽天市場で、今の価格・送料・ポイントを見くらべてから選べます。</p>
@@ -118,6 +120,7 @@ THEME = Template("""<h1>{{ ((t.seo or {}).h1 or "")|replace("5選", "%d選" % it
 <a class="btn" href="{{ it.url }}" rel="sponsored noopener" target="_blank">楽天市場で今日の価格と還元ポイントを見る<small>広告</small></a>
 <a class="btn btn-amz" href="{{ it.amazon_url or it.url }}" rel="sponsored noopener" target="_blank">Amazonで今の価格・在庫を見る<small>広告</small></a>
 </div></div></div></li>{% endfor %}</ol>
+{{ btn3_mid }}
 {{ quick }}
 <div class="buy-check"><h2>{{ (t.seo or {}).kw or t.title }}を買う前の4つのチェック</h2><ul><li>サイズ・容量が使う場所や人数に合っているか</li><li>送料をふくめた合計金額</li><li>ポイント還元やクーポンの有無（楽天市場はショップごとに変わります）</li><li>新しいレビューの評価</li></ul></div>
 {{ worry_sec }}
@@ -131,7 +134,7 @@ THEME = Template("""<h1>{{ ((t.seo or {}).h1 or "")|replace("5選", "%d選" % it
 INDEX = Template("""<h1>{{ site }}</h1><p class="lead">{{ desc }}</p>
 <div class="cards">{% for t in themes %}<a class="card" href="{{ t.slug }}.html"><b>{{ t.title }}</b><span>{{ t.lead }}</span></a>{% endfor %}</div>
 <h2>自作テンプレート</h2>
-<div class="cards"><a class="card" href="templates.html"><b>家計簿・副業帳簿のExcelテンプレート</b><span>入力するだけで集計が自動。無料版もあります。</span></a></div>
+<div class="cards"><a class="card" href="templates.html"><b>家計簿・副業帳簿のExcelテンプレート</b><span>入力するだけで集計が自動。無料版もあります。</span></a><a class="card" href="nenmatsu-tools.html"><b>年末年始の準備チェックリストとExcel記録表まとめ</b><span>ふるさと納税・医療費控除・お年玉・大掃除の記録表と、12月〜3月の手続きの記事を目的別に紹介。</span></a></div>
 {{ free_html }}
 {% if guides %}<h2>選び方ガイド</h2>
 <div class="cards">{% for g in guides %}<a class="card" href="guide-{{ g.slug }}.html"><b>{{ g.title }}</b><span>{{ g.desc }}</span></a>{% endfor %}</div>{% endif %}""")
@@ -161,6 +164,7 @@ footer{text-align:center;font-size:.8rem;color:#666;padding:24px 16px;border-top
 .compare-fig{margin:12px 0}.compare-fig img{width:100%;height:auto;border-radius:10px;box-shadow:0 1px 3px #0002}.compare-fig figcaption{font-size:.8rem;color:#666;margin-top:4px}"""
 
 
+# 2026-12-02 自動107: クリスマス・ロボット掃除機・トイレットペーパーを年末の季節順に入れかえ
 # 2026-11-30 今日やること自動65: 比較ページの最後に、近いテーマの比較へのリンク3つ（回遊）
 RELATED = {
     "furusato": ["osechi-gourmet", "christmas-gift", "mineral-water"],
@@ -169,14 +173,17 @@ RELATED = {
     "suitopo": ["protein", "mobile-battery", "mineral-water"],
     "protein": ["suitopo", "mineral-water", "pillow"],
     "mineral-water": ["toilet-paper", "bousai-set", "protein"],
-    "toilet-paper": ["mineral-water", "bousai-set", "robot-cleaner"],
+    "toilet-paper": ["robot-cleaner", "mineral-water", "bousai-set"],
     "mobile-battery": ["bousai-set", "gaming-chair", "suitopo"],
     "pillow": ["denki-mofu", "kashitsuki", "gaming-chair"],
-    "christmas-gift": ["osechi-gourmet", "robot-cleaner", "mobile-battery"],
+    "christmas-gift": ["osechi-gourmet", "denki-mofu", "furusato"],
     "bousai-set": ["mineral-water", "mobile-battery", "toilet-paper"],
     "gaming-chair": ["pillow", "mobile-battery", "robot-cleaner"],
-    "robot-cleaner": ["kashitsuki", "gaming-chair", "toilet-paper"],
+    "robot-cleaner": ["toilet-paper", "kashitsuki", "christmas-gift"],
     "osechi-gourmet": ["furusato", "christmas-gift", "mineral-water"],
+    # 2026-12-02 自動138: 悩み別2本
+    "teiden-danbou": ["bousai-set", "mobile-battery", "mineral-water"],
+    "kashitsuki-teire": ["kashitsuki", "ketsuro", "denki-mofu"],
 }
 
 
@@ -218,6 +225,7 @@ OWN_TOOLS = {
     "gaming-chair": "9179666",    # 副業かんたん帳簿【無料版】（在宅ワーク向け）
     "kashitsuki": "9209864",      # 固定費見直し（冬の電気代など）
     "denki-mofu": "9209864",
+    "kashitsuki-teire": "9209864",
 }
 OWN_TOOLS_CSS = """
 .own-tools{background:#f3f8ff;border:1px solid #c9dcf5;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.9rem}.own-tools h2{font-size:1rem;margin:0 0 4px}.own-tools p{margin:4px 0 8px;color:#555;font-size:.85rem}
@@ -232,15 +240,37 @@ CSS += _SUM_CSS
 from worry_sheets import CSS as _WORRY_CSS, worry_html, END_CSS as _END_CSS, end_pick_html  # 2026-12-01 自動49番: この悩みにはこのシート
 CSS += _WORRY_CSS + _END_CSS  # 2026-12-01 自動52番: 記事末尾の悩み別おすすめ1商品ボタン
 from worry_faq import CSS as _WFAQ_CSS, worry_section, faq_section
-from quick_table import CSS as _QT_CSS, quick_html, jump_html, next_read_html, early_table_html, end_item_html  # 2026-12-01 自動24番: チェック表への案内・次に読む記事  # 2026-12-01 今日やること323行目: 選び方チェック表・比較早見表  # 2026-12-01 自動10番: 悩み語の見出し・内部リンク・FAQ
+from quick_table import CSS as _QT_CSS, quick_html, jump_html, next_read_html, early_table_html, end_item_html, fit_html  # 2026-12-01 自動24番: チェック表への案内・次に読む記事  # 2026-12-01 今日やること323行目: 選び方チェック表・比較早見表  # 2026-12-01 自動10番: 悩み語の見出し・内部リンク・FAQ
 CSS += _WFAQ_CSS
 CSS += _QT_CSS
+from promo_box import CSS as _PB_CSS, promo_html  # 2026-12-02 自動6: BOOTH背景パック・XLOOKUP記事への案内枠
+CSS += _PB_CSS
 from guides import CONCL_CSS as _CONCL_CSS  # 2026-12-01 自動36番: ガイド冒頭の結論
 CSS += _CONCL_CSS
+from guides import TOP_BOOTH_CSS as _TB_CSS  # 2026-12-02 自動46: 年末年始上位5本の冒頭BOOTHボタン
+CSS += _TB_CSS
+from guides import TOP_NOTE_CSS as _TN_CSS  # 2026-12-02 自動64: 冒頭のnoteボタン
+CSS += _TN_CSS
+from guides import TODAY3_CSS as _T3_CSS  # 2026-12-02 自動104: 年末年始上位10本の「今日やる3つ」
+CSS += _T3_CSS
+from guides import NEXT2_CSS as _N2_CSS  # 2026-12-02 自動109: 年末年始上位10本の末尾「次に読む」
+CSS += _N2_CSS
+from guides import SEARCH_Q_CSS as _SQ_CSS  # 2026-12-02 自動114: 年末年始上位10本の問いの見出しと導線文
+CSS += _SQ_CSS
+from guides import CONCL3_CSS as _C3_CSS  # 2026-12-02 自動115: 年末年始3本の冒頭「この記事の結論」
+CSS += _C3_CSS
+from guides import DEC_TABLE_CSS as _DT_CSS  # 2026-12-02 自動120: 上位3本の「12月中に済ませる手続き」早見表
+CSS += _DT_CSS
+from guides import EDGE_BTN_CSS as _EB_CSS  # 2026-12-02 自動121: 年末年始上位10本の冒頭・末尾ボタン
+CSS += _EB_CSS
+from guides import MID2_CSS as _M2_CSS  # 2026-12-02 自動124: 上位3本の本文途中のBOOTH導線
+CSS += _M2_CSS
 from hub_links import CSS as _HUB_CSS, compare_hub_html  # 2026-12-01 自動11番: 関連ガイド・紹介ページへの内部リンク
 CSS += _HUB_CSS
 from kw_answer import CSS as _KWA_CSS, answer_html as kw_answer_html  # 2026-12-01 自動22番: 狙い語の質問回答文と関連ページリンク
 CSS += _KWA_CSS
+from btn3 import CSS as _B3_CSS, btn3_html  # 2026-12-02 自動127: 上位10頁の冒頭・中盤に楽天・BOOTH・noteのボタン
+CSS += _B3_CSS
 from page_toc import CSS as _TOC_CSS, add_toc  # 2026-12-01 自動29番: 冒頭の1行要約と目次リンク（季節5・人気5）
 CSS += _TOC_CSS
 
@@ -296,7 +326,7 @@ def main():
         guide = next((g for g in _G if g["slug"] == t["slug"]), None)
         from guide_faq import breadcrumb as _bc  # 2026-12-01 自動4番: パンくず＋BreadcrumbList
         crumbs = _bc([("ホーム", "index.html"), (f"{t['title']}の比較", f"{t['slug']}.html")])
-        body = crumbs + "\n" + THEME.render(t=t, items=items, kw_answer=kw_answer_html(t["slug"], _G, {x["slug"] for x in CFG["themes"]}), live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)) + jump_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=own_tools_html(t["slug"]) + worry_html(t["slug"]) + compare_hub_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), end_pick=end_pick_html(t["slug"]) + end_item_html(t["slug"], items) + next_read_html(t["slug"]), quick=quick_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), early_table=early_table_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), worry_sec=worry_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G), faq_sec=faq_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, not demo), updated=datetime.datetime.now().strftime("%Y/%m/%d"))
+        body = crumbs + "\n" + THEME.render(t=t, items=items, kw_answer=kw_answer_html(t["slug"], _G, {x["slug"] for x in CFG["themes"]}), live=not demo, guide=guide, summary=summary_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, top_item=(items[0] if items else None)) + jump_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), related=related_for(t["slug"]), picks_html=picks_html(t["slug"], items_by_slug), own_tools=promo_html(t["slug"]) + own_tools_html(t["slug"]) + worry_html(t["slug"]) + compare_hub_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]), end_pick=end_pick_html(t["slug"]) + end_item_html(t["slug"], items) + next_read_html(t["slug"]), quick=fit_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"]) + quick_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), early_table=early_table_html(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], items, not demo), worry_sec=worry_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G), faq_sec=faq_section(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], _G, not demo), updated=datetime.datetime.now().strftime("%Y/%m/%d"), btn3_top=btn3_html(t["slug"], items, "top"), btn3_mid=btn3_html(t["slug"], items, "mid"))
         body = add_toc(t["slug"], (t.get("seo") or {}).get("kw") or t["title"], body)
         label = "人気ランキング" if not demo else "おすすめ比較"
         seo = t.get("seo") or {}  # 2026-11-30 自動103: 検索向けタイトル・説明文
@@ -310,12 +340,16 @@ def main():
     build_products_page(render, DOCS, CFG["site_name"])
     from free_pages import build_free_pages
     build_free_pages(render, DOCS, CFG["site_name"])
+    __import__("nenmatsu_page").build(render, DOCS, CFG["site_name"])  # 2026-12-02 自動17: 年末年始の表と記事のまとめページ
+    __import__("nayami_pages").build(render, DOCS, CFG["site_name"])  # 2026-12-02 自動30: 年末調整・住民税・ふるさと納税の悩み別入口
+    __import__("qa_pages").build(render, DOCS, CFG["site_name"])  # 2026-12-02 自動32: 質問型ページ3本（内部リンクは deploy_pages で qa_pages.apply_links）
     from booth_item_pages import build_item_pages  # 2026-12-01 自動25番
     build_item_pages(render, DOCS, CFG["site_name"])
+    __import__("booth3_item_pages").build_booth3_pages(render, DOCS, CFG["site_name"])  # 2026-12-02 自動132: BOOTH番号がある商品だけ
     render(DOCS / "index.html", CFG.get("index_title") or CFG["site_name"], CFG["description"],  # 自動12番: 検索向けの題名
            INDEX.render(site=CFG["site_name"], desc=CFG["description"], themes=CFG["themes"], guides=GUIDES,
                         free_html=__import__("free_pages").index_free_section(DOCS)))  # 自動14番: Product・HowTo
-    render(DOCS / "about.html", "運営者情報・プライバシーポリシー・免責事項", "運営者情報およびAmazonアソシエイト・楽天アフィリエイト広告表記", f"""<h1>運営者情報・プライバシーポリシー・免責事項</h1>
+    render(DOCS / "about.html", "運営者情報・プライバシーポリシー・免責事項", "暮らしの人気モノ図鑑の運営者情報・プライバシーポリシー・免責事項です。Amazonアソシエイト・楽天アフィリエイトなどの広告の表記と、お問い合わせ先をまとめています。", f"""<h1>運営者情報・プライバシーポリシー・免責事項</h1>
 <h2>1. 運営者情報・お問い合わせ</h2>
 <p>運営メディア名: {html.escape(CFG['site_name'])}（{html.escape(CFG['owner'])}）<br>
 サイトURL: {html.escape(CFG['site_url'])}<br>
@@ -341,6 +375,13 @@ def main():
         audit_all_docs_html()
     except Exception as e:
         print(f"[seo_audit] {e}")
+    # 2026-12-02 自動37: docs を書いたあとに入れる枠（最安チェック・冒頭の案内・買い物チェック表）は build.py から呼ばれておらず、
+    # build.py を動かすたびに全ページから消えていた → ここで毎回入れ直す（どれも START の目印で二重に入らない）
+    for _mod in ("saiyasu_check", "top_jump", "kaimono_check_cta"):
+        try:
+            print(f"[{_mod}]", str(__import__(_mod).apply(DOCS))[:120])
+        except Exception as e:
+            print(f"[{_mod}] {e}")
 
 
 if __name__ == "__main__":
