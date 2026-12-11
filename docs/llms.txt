@@ -1,0 +1,41 @@
+# 暮らしの人気モノ図鑑
+
+> 季節の買い物と年末のお金の手続き（副業の確定申告・ふるさと納税・医療費控除・年末調整）を、比べて選べるようにまとめた日本語の比較・ガイドサイトです。対象は2026年分（2027年に申告するもの）。運営は minatoku8 で、作ったExcel・Googleスプレッドシートの記録表をBOOTHで販売しています。記事には楽天・Amazonなどのアフィリエイトリンク（PR）を含みます。
+
+- トップページ: https://rondon0900-design.github.io/
+- 運営者情報・プライバシーポリシー・免責事項: https://rondon0900-design.github.io/about.html
+
+## 副業の確定申告ガイド
+
+- [副業の確定申告のやり方](https://rondon0900-design.github.io/guide-kakutei-shinkoku-fukugyou.html): 会社員の副業で確定申告が必要になる条件と、申告までの流れ
+- [確定申告2027はいつからいつまで](https://rondon0900-design.github.io/guide-kakutei-shinkoku-2027-nittei.html): 2026年分の申告期間と、12月から3月までの準備の日程
+- [副業20万円ルール早見表](https://rondon0900-design.github.io/guide-fukugyou-20man-hayamihyou.html): 会社員が確定申告・住民税の申告をいるかどうかをケース別に確認
+- [副業の住民税 20万円以下でも申告がいるケース](https://rondon0900-design.github.io/guide-fukugyou-juuminzei-20man.html): 所得税の申告がいらなくても住民税の申告が必要になる場合
+- [年末の領収書整理のしかた](https://rondon0900-design.github.io/guide-nenmatsu-ryoshusho-seiri.html): 副業の人が12月31日までに経費の領収書をまとめる手順
+
+## 年末のお金の手続き
+
+- [年末のお金の手続き一覧2026](https://rondon0900-design.github.io/guide-nenmatsu-okane-tetsuzuki.html): 12月31日締切から1月10日必着まで、締切順の一覧
+- [ふるさと納税はいつまで](https://rondon0900-design.github.io/guide-furusato-shimekiri.html): 2026年分は12月31日の決済完了が締切
+- [ふるさと納税 年末の駆け込みで確認する3つ](https://rondon0900-design.github.io/guide-furusato.html): 上限額・返礼品・申請方法の確認
+- [ふるさと納税ワンストップ特例の申請ガイド](https://rondon0900-design.github.io/guide-furusato-onestop.html): 5自治体までの条件と申請書の1月10日締切
+- [医療費控除のやり方](https://rondon0900-design.github.io/guide-iryouhi-koujo.html): 対象になる費用、領収書の集め方、確定申告の流れ
+- [年末調整の必要書類と書き方](https://rondon0900-design.github.io/guide-nenmatsu-chousei.html): 2026年分の控除証明書の集め方
+
+## 冬の暮らしの比較ガイド
+
+- [加湿器の選び方](https://rondon0900-design.github.io/guide-kashitsuki.html): 方式・タンク容量・お手入れのしやすさで比べる
+- [窓の結露対策](https://rondon0900-design.github.io/guide-ketsuro.html): 原因と今日からできる防ぎ方、グッズの選び方
+- [冬の部屋干しが乾かないときの対策](https://rondon0900-design.github.io/guide-heyaboshi-fuyu.html): 乾きやすくする置き方と道具
+- [防災セットは何が必要](https://rondon0900-design.github.io/guide-bousai-set.html): 中身リストと選び方
+- [モバイルバッテリーの選び方](https://rondon0900-design.github.io/guide-mobile-battery.html): 容量・出力・持ち運びやすさで比べる
+
+## BOOTHで販売している記録表（上位3商品）
+
+- [副業の収支エクセルシート（確定申告 令和8年分）](https://minatoku8.booth.pm/items/9234108): 1月から12月の売上・経費・作業時間を入れると、副業の利益・時給・税金の取り置き額を自動計算。20万円チェックつき。Excel・Googleスプレッドシート対応
+- [副業 領収書整理エクセル（確定申告2027）](https://minatoku8.booth.pm/items/9258921): 日付・科目・金額を入れると、経費を科目別・月別に自動集計し、紙の領収書と照らせる保管番号を出す。個人事業主・副業向け
+- [ふるさと納税 管理表2026](https://minatoku8.booth.pm/items/9209858): 寄附の上限と残り額、ワンストップ特例の5自治体判定、申請書1月10日締切までの残り日数を自動表示。Excel・スプレッドシート対応
+
+## Optional
+
+- [サイトマップ](https://rondon0900-design.github.io/sitemap.xml): 全ページの一覧
