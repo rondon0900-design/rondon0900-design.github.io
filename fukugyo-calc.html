@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>副業の収支 無料計算ツール（3か月お試し）</title>
+<style>
+body{font-family:"Hiragino Sans","Yu Gothic",sans-serif;background:#f6f4ee;color:#2b2b2b;margin:0;padding:16px}
+.w{max-width:680px;margin:0 auto;background:#fff;border-radius:10px;padding:20px;box-shadow:0 2px 8px #0001}
+h1{font-size:20px;margin:0 0 4px}p.s{color:#666;font-size:13px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse}th,td{padding:6px;border-bottom:1px solid #eee;font-size:14px;text-align:right}th:first-child,td:first-child{text-align:left}
+input{width:100%;box-sizing:border-box;padding:7px;border:1px solid #ccc;border-radius:5px;text-align:right;font-size:14px}
+.r{margin-top:16px;background:#eef6f1;border-radius:8px;padding:12px;font-size:15px}.r b{font-size:20px}
+a.b{display:block;margin-top:18px;text-align:center;background:#c0392b;color:#fff;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold}
+.n{font-size:12px;color:#888;margin-top:10px}
+</style></head><body><div class="w">
+<h1>副業の収支 無料計算ツール</h1><p class="s">3か月分の売上と経費を入れると、利益と20万円ラインまでの差が分かります。入力内容は保存も送信もされません。</p>
+<table><tr><th>月</th><th>売上（円）</th><th>経費（円）</th><th>利益</th></tr>
+<tr><td>1か月目</td><td><input id="s0" type="number" value="0"></td><td><input id="e0" type="number" value="0"></td><td id="p0">0</td></tr>
+<tr><td>2か月目</td><td><input id="s1" type="number" value="0"></td><td><input id="e1" type="number" value="0"></td><td id="p1">0</td></tr>
+<tr><td>3か月目</td><td><input id="s2" type="number" value="0"></td><td><input id="e2" type="number" value="0"></td><td id="p2">0</td></tr></table>
+<div class="r">3か月の利益合計 <b id="t">0</b> 円<br>月平均 <span id="a">0</span> 円　/　年換算 <span id="y">0</span> 円<br><span id="m"></span></div>
+<a class="b" href="https://minatoku8.booth.pm/items/9234108">続きは100円のお試しシート（Excel）へ</a>
+<p class="n">年間の副業所得が20万円を超えると確定申告が必要になる場合があります（給与所得者の目安）。正確な判断は税務署や税理士にご確認ください。</p></div>
+<script>
+function f(n){return Math.round(n).toLocaleString('ja-JP')}
+function c(){let t=0;for(let i=0;i<3;i++){const p=(+document.getElementById('s'+i).value||0)-(+document.getElementById('e'+i).value||0);document.getElementById('p'+i).textContent=f(p);t+=p}
+document.getElementById('t').textContent=f(t);document.getElementById('a').textContent=f(t/3);document.getElementById('y').textContent=f(t/3*12);
+const y=t/3*12;document.getElementById('m').textContent=y>200000?'年換算で20万円を超えています。確定申告の準備を始めましょう。':'年換算で20万円まで あと '+f(200000-y)+' 円です。'}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',c));c();
+</script></body></html>
