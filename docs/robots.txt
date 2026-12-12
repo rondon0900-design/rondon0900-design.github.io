@@ -1,4 +1,7 @@
 User-agent: *
+Disallow: /_
+Disallow: /draft-
 Allow: /
 
 Sitemap: https://rondon0900-design.github.io/sitemap.xml
+Sitemap: https://rondon0900-design.github.io/sitemap_index.xml
