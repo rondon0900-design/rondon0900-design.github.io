@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex"><title>カップ麺ができるまで｜夜子の無料ホラーゲーム</title>
+<meta name="description" content="ふたを押さえている間だけ、時間が進む。後ろから、夜子が近づいてくる。ブラウザで遊べる無料ホラーゲーム。実況・配信は自由です。">
+<meta property="og:title" content="カップ麺ができるまで"><meta property="og:description" content="ふりむくか、押さえ続けるか。無料・インストールなし・実況自由のホラーゲーム">
+<meta property="og:image" content="https://rondon0900-design.github.io/cupmen/a/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#e9e4da;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#g{position:relative;height:100dvh;max-width:calc(100dvh*.68);margin:auto;overflow:hidden;background:#07080c}
+.v{position:absolute;inset:0;transition:transform .28s cubic-bezier(.5,0,.2,1)}
+#front{transform:translateX(0)}#back{transform:translateX(100%)}
+#g.turn #front{transform:translateX(-100%)}#g.turn #back{transform:translateX(0)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#front .bg{filter:brightness(.55) blur(3px);transform:scale(1.05)}
+#glass{position:absolute;left:0;right:0;top:0;height:52%;object-fit:cover;object-position:50% 12%;width:100%;opacity:0;filter:brightness(.55) saturate(.6) blur(2px);mix-blend-mode:screen;transition:opacity 1.2s;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+#table{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(#2b1a10,#120a06);box-shadow:0 -10px 40px #000 inset}
+#cup{position:absolute;left:50%;bottom:21%;width:56%;transform:translateX(-50%)}
+#lid{transition:transform .18s;transform-origin:60px 70px}#g:not(.hold) #lid{transform:rotate(-13deg) translateY(-5px)}
+#steam{transition:opacity .3s}#g.hold #steam{opacity:.12}
+#back .bg{transition:none}#back{background:#000}
+#vig{position:absolute;inset:0;pointer-events:none;box-shadow:0 0 120px 40px #000 inset;transition:box-shadow .9s}
+#ui{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none;text-shadow:0 1px 6px #000}
+#bar{height:8px;border-radius:4px;background:#ffffff22;overflow:hidden;margin-top:7px}#bar i{display:block;height:100%;width:0;background:#e0b25a}
+#row{display:flex;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums}
+#sub{position:absolute;left:6%;right:6%;bottom:23%;text-align:center;font-size:clamp(17px,2.6vh,23px);line-height:1.7;text-shadow:0 0 8px #000,0 1px 3px #000;pointer-events:none;opacity:0;transition:opacity .35s}
+#btn{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 14px calc(16px + env(safe-area-inset-bottom))}
+button{font:inherit;color:#f4eee2;border:1px solid #ffffff3a;background:#1a1311d9;border-radius:12px;padding:18px 6px;font-size:17px;flex:1;touch-action:none;cursor:pointer}
+#h{flex:1.7;background:#5a3414e6}#h.on,#t.on{filter:brightness(1.6)}
+#scr{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;gap:15px;z-index:5;overflow:auto}
+#scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}#scr>*:not(img){position:relative;text-shadow:0 0 10px #000,0 1px 3px #000}
+#scr h1{font-size:clamp(28px,5vh,42px);font-weight:600;letter-spacing:.04em}#scr p{line-height:1.95;font-size:16px;white-space:pre-line}
+#scr button{flex:none;padding:15px 30px;background:#7d1616e6;min-width:210px}#scr button.s{background:#1a1311d9;font-size:14px;padding:11px 18px}
+#scr small{font-size:12.5px;line-height:1.75;opacity:.86}#scr a{color:#f0c98a}
+#scare{position:absolute;inset:0;z-index:4;background:#000;display:none;overflow:hidden}#scare img{width:100%;height:100%;object-fit:cover;animation:z .9s cubic-bezier(.1,.8,.2,1) forwards}
+@keyframes z{0%{transform:scale(1.1)}100%{transform:scale(2.15) translateY(7%)}}
+@media (prefers-reduced-motion:reduce){#scare img{animation:none}}
+</style></head><body><div id="g">
+<div class="v" id="front"><img class="bg" src="a/room.webp" alt=""><img id="glass" src="a/b4.webp" alt=""><div id="table"></div>
+<svg id="cup" viewBox="0 0 220 250" aria-hidden="true"><g id="steam" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"><path d="M75 52q-16-18 0-32t0-30"><animate attributeName="stroke-opacity" values=".1;.45;.1" dur="2.6s" repeatCount="indefinite"/></path><path d="M112 48q-16-18 0-32t0-30"><animate attributeName="stroke-opacity" values=".4;.1;.4" dur="3.1s" repeatCount="indefinite"/></path></g>
+<path d="M32 74h156l-19 160q-2 12-14 12H65q-12 0-14-12z" fill="#efe6d4"/><path d="M39 132h142l-7 58H46z" fill="#8e1b1b"/><text x="110" y="174" text-anchor="middle" font-size="36" fill="#f5ead2" font-family="serif" letter-spacing="4">三分麺</text><ellipse cx="110" cy="74" rx="80" ry="15" fill="#c79a52"/>
+<g id="lid"><ellipse cx="110" cy="71" rx="83" ry="16" fill="#f7f0e2" stroke="#b9ab90"/><path d="M186 66l22-5 1 11-21 4z" fill="#f7f0e2" stroke="#b9ab90"/><text x="110" y="77" text-anchor="middle" font-size="14" fill="#8e1b1b" font-family="serif">三分 お待ちください</text></g></svg></div>
+<div class="v" id="back"><img class="bg" id="bimg" src="a/b0.webp" alt=""></div>
+<div id="vig"></div><div id="ui"><div id="row"><span id="nt"></span><span id="tm"></span></div><div id="bar"><i></i></div></div><div id="sub" aria-live="polite"></div>
+<div id="btn"><button id="t">ふりむく</button><button id="h">ふたを押さえる</button></div>
+<div id="scare"><img src="a/catch.webp" alt=""></div><div id="scr"></div></div>
+<script>
+const $=i=>document.getElementById(i),G=$('g'),R=Math.random;
+// 夜ごとの設定: s=必要な秒 iv=近づく間隔(秒) g=真後ろに来てからの猶予(秒)
+const N=[{s:30,iv:[6,9],g:4.2,t:'一日目',x:'深夜二時。\n腹がへって、カップ麺にお湯を入れた。\n\nテレビから出てきた女が、後ろにいる。\n「七日後に、あなたは死ぬ」と言われた。'},
+{s:38,iv:[5,8],g:3.6,t:'二日目',x:'また、来ている。\n\n見ている間は、動かないらしい。\nでも、用もないのに見ると、機嫌がわるくなる。'},
+{s:45,iv:[4.6,7.4],g:3.2,t:'三日目',x:'足音がしても、いないことがある。\n\n音を、信じすぎないほうがいい。',f:1},
+{s:50,iv:[4.2,6.8],g:2.9,t:'四日目',x:'声をかけてくるようになった。\n\n返事は、しないでおいた。',f:1,v:1},
+{s:55,iv:[3.9,6.2],g:2.6,t:'五日目',x:'部屋の電気が、つかない。\n\nふりむいても、よく見えない。',f:1,v:1,d:1},
+{s:60,iv:[3.5,5.8],g:2.4,t:'六日目',x:'もう、すぐ後ろまで来る。\n\n明日で、七日目だ。',f:1,v:1,d:1},
+{s:36,iv:[9,9],g:99,t:'七日目',x:'今夜は、ふたつ作った。\n\n自分でも、どうしてなのかわからない。',last:1}];
+let S=null,AC,M,noise,mute=false,raf,lastT;const sv=k=>{try{return JSON.parse(localStorage.getItem('cupmen')||'{}')[k]}catch(e){}},st=(k,v)=>{try{const o=JSON.parse(localStorage.getItem('cupmen')||'{}');o[k]=v;localStorage.setItem('cupmen',JSON.stringify(o))}catch(e){}};
+// ---- 音（すべてその場で合成。声だけ音声ファイル）
+function audio(){if(AC){AC.resume();return}AC=new (window.AudioContext||webkitAudioContext)();M=AC.createGain();M.gain.value=mute?0:.9;const c=AC.createDynamicsCompressor();M.connect(c);c.connect(AC.destination);
+ const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;noise=b;
+ const n=AC.createBufferSource();n.buffer=b;n.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=260;const g=AC.createGain();g.gain.value=.055;n.connect(f);f.connect(g);g.connect(M);n.start();
+ const o=AC.createOscillator(),og=AC.createGain();o.frequency.value=49;og.gain.value=.05;o.connect(og);og.connect(M);o.start();
+ for(const k of VO)fetch('a/'+k+'.m4a').then(r=>r.arrayBuffer()).then(x=>AC.decodeAudioData(x)).then(x=>V[k]=x).catch(()=>{})}
+const VO=['nee','furi','samechau','oishii','ashita','shinu'],V={};
+function say(k,vol=1,pan=0,rate=1){if(!V[k])return;const s=AC.createBufferSource();s.buffer=V[k];s.playbackRate.value=rate;const g=AC.createGain();g.gain.value=vol;let l=g;if(AC.createStereoPanner){l=AC.createStereoPanner();l.pan.value=pan;g.connect(l)}s.connect(g);l.connect(M);s.start()}
+function hit(fr,q,vol,len,pan=0,at=0){const t=AC.currentTime+at,s=AC.createBufferSource();s.buffer=noise;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(fr,t);f.frequency.exponentialRampToValueAtTime(fr*.5,t+len);f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f);f.connect(g);let l=g;if(AC.createStereoPanner){l=AC.createStereoPanner();l.pan.value=pan;g.connect(l)}l.connect(M);s.start(t,R());s.stop(t+len+.05)}
+function tone(a,b,vol,len,type='sine',at=0){const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(M);o.start(t);o.stop(t+len+.05)}
+const step=d=>{const v=.25+d*.28,p=R()*1.2-.6;hit(420,1.2,v,.2,p);hit(1500,3,v*.35,.12,p,.05);hit(380,1.2,v*.85,.22,p,.46);hit(1400,3,v*.3,.12,p,.5)};
+const drip=()=>tone(1300+R()*500,600,.07,.13),heart=v=>{tone(66,38,v,.16);tone(60,34,v*.75,.18,'sine',.21)};
+const scream=()=>{hit(900,.6,1.5,1.3);hit(2600,1,1,1);tone(740,180,.45,1.2,'sawtooth');tone(785,150,.4,1.2,'sawtooth');tone(90,30,.9,1.4)};
+// ---- 画面
+let subT;function sub(t,ms=2600){const e=$('sub');e.textContent=t;e.style.opacity=1;clearTimeout(subT);subT=setTimeout(()=>e.style.opacity=0,ms)}
+function scr(h,img){cancelAnimationFrame(raf);const e=$('scr');e.style.display='flex';e.innerHTML=(img?`<img src="a/${img}.webp" alt="">`:'')+h;e.scrollTop=0}
+const on=(id,f)=>{$(id).onclick=()=>{audio();f()}};
+function title(){const n=sv('n')||0;scr(`<h1>カップ麺が<br>できるまで</h1><p>ふたを押さえている間だけ、時間が進む。
+後ろから、近づいてくる。</p><button id="a">${n?N[n].t+'から つづける':'はじめる'}</button>${n?'<button class="s" id="b">一日目から</button>':''}<button class="s" id="c">音: ${mute?'なし':'あり'}</button><small>イヤホン推奨。大きな音と、驚かせる表現があります。<br>実況・配信・収益化は自由です。連絡もいりません。<br>${sv('e')?'見た結末: '+[...new Set(sv('e'))].length+' / 2<br>':''}声: VOICEVOX:冥鳴ひまり　絵: AIで作った画像に手を加えています</small>`,'b0');
+ on('a',()=>intro(n));if(n)on('b',()=>intro(0));$('c').onclick=()=>{mute=!mute;if(M)M.gain.value=mute?0:.9;title()}}
+function intro(n){st('n',n);scr(`<h1>${N[n].t}</h1><p>${N[n].x}</p>${n==0?'<p><small>「ふたを押さえる」を押し続けると、麺ができていく。<br>足音が近づいたら「ふりむく」を押して、見る。<br>見られた夜子は、下がっていく。<br>（PC: スペースで押さえる ／ ←でふりむく）</small></p>':''}<button id="a">お湯を入れる</button>`,n==6?'taiki':'');on('a',()=>play(n));if(n==0&&AC)setTimeout(()=>say('shinu',.8),500)}
+function play(n){const c=N[n];S={n,c,p:0,d:0,next:ivl(c,0)+1.5,hold:0,turn:0,look:0,ang:0,late:0,hb:0,dr:3,fake:8+R()*6,vt:10+R()*8,t:0,hint:0,done:0,seen:0};$('scr').style.display='none';$('scare').style.display='none';G.className='';$('nt').textContent=c.t;img();lastT=performance.now();raf=requestAnimationFrame(loop);if(c.last)setTimeout(()=>S&&S.c===c&&!S.done&&(sub('……ねえ'),say('nee',.7,.2)),5000)}
+const ivl=(c,a)=>(c.iv[0]+R()*(c.iv[1]-c.iv[0]))*(1-Math.min(.45,a*.12));
+function img(){if(!S)return;const dark=S.c.d?(.34+.1*S.d):1;$('bimg').src='a/b'+(S.c.last?0:S.d)+'.webp';$('bimg').style.filter=`brightness(${dark})`;$('glass').style.opacity=S.c.last?0:[0,0,.1,.24,.5][S.d];$('vig').style.boxShadow=`0 0 ${120+S.d*22}px ${40+S.d*13}px ${S.d>2?'#2a0000':'#000'} inset`}
+function loop(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;if(!S||S.done)return;const c=S.c;S.t+=dt;
+ const holding=S.hold&&!S.turn;G.classList.toggle('hold',!!holding);G.classList.toggle('turn',!!S.turn);
+ if(holding)S.p+=dt;else S.p=Math.max(0,S.p-dt*.12);
+ const left=Math.max(0,c.s-S.p);let q;q=Math.ceil(left*180/c.s);$('tm').textContent='あと '+(q/60|0)+':'+String(q%60).padStart(2,'0');$('bar').firstChild.style.width=(S.p/c.s*100)+'%';
+ if(c.last)return lastNight(dt)||(raf=requestAnimationFrame(loop));
+ if(S.turn){S.look+=dt;
+  if(S.d>0&&S.look>.85){S.d=Math.max(0,S.d-2);S.look=.2;S.late=0;S.next=ivl(c,S.ang);S.seen=1;img();hit(500,1,.12,.5)}
+  else if(S.d==0&&!S.seen&&S.look>.9){S.ang=Math.min(4,S.ang+1);S.seen=1;sub('……なに？',1600);say('nee',.5,0,.92);S.next=Math.min(S.next,2.6)}
+ }else{S.look=0;S.seen=0;
+  if(S.d<4){S.next-=dt;if(S.next<=0){S.d++;S.next=ivl(c,S.ang);step(S.d);img();if(navigator.vibrate&&S.d>2)navigator.vibrate(40*S.d);if(S.n==0&&!S.hint&&S.d>=2){S.hint=1;sub('……足音が、近い。',2200)}}}
+  else{S.late+=dt;if(S.late>c.g)return caught()}}
+ S.dr-=dt;if(S.dr<0){drip();S.dr=2.5+R()*5}
+ S.hb-=dt;if(S.d>=2&&S.hb<0){heart(.12+S.d*.1);S.hb=1.25-S.d*.17}
+ if(c.f){S.fake-=dt;if(S.fake<0){step(1.5+R()*1.5);S.fake=8+R()*9}}
+ if(c.v){S.vt-=dt;if(S.vt<0){say(R()<.5?'nee':'samechau',.35+S.d*.14,R()<.5?-.8:.8);S.vt=11+R()*10}}
+ if(S.p>=c.s)return clear();raf=requestAnimationFrame(loop)}
+function lastNight(dt){const a=S.t;if(a>9&&!S.h1){S.h1=1;step(2)}if(a>12&&!S.h2){S.h2=1;step(3)}if(a>15&&!S.h3){S.h3=1;step(4);sub('ふりむかないで',4200);say('furi',1,.35)}if(a>26&&!S.h4){S.h4=1;sub('……おねがい',3200);say('nee',.8,-.35)}
+ S.hb-=dt;if(a>9&&S.hb<0){heart(.3);S.hb=1}
+ if(S.turn){S.look+=dt;if(S.look>.5&&S.h3){S.done=1;return ending(0),true}if(S.look>.6&&!S.h3)$('bimg').src='a/b0.webp'}else S.look=0;
+ if(S.p>=S.c.s){S.done=1;ending(1);return true}}
+function ding(){tone(1320,1318,.22,1.1);tone(1760,1757,.16,1.3,'sine',.16)}
+function caught(){S.done=1;G.classList.remove('turn','hold');$('scare').style.display='block';scream();if(navigator.vibrate)navigator.vibrate([200,60,400]);const n=S.n;st('c',(sv('c')||0)+1);setTimeout(()=>{$('scare').style.display='none';scr(`<h1>のびてしまった</h1><p>${['麺は、もう食べられない。','「……三分も、待てないの」','後ろを見るのが、少しおそかった。'][R()*3|0]}</p><button id="a">${N[n].t}を やりなおす</button><button class="s" id="b">タイトルへ</button>`,'');on('a',()=>play(n));on('b',title)},1500)}
+function clear(){S.done=1;const n=S.n;G.classList.remove('turn');ding();sub('三分、たった。',1800);const L=['「それ、おいしいの？」','「また食べてるの。体にわるいわよ」','「……におい、する」','「返事くらい、しなさいよ」','「暗いのに、よく食べられるわね」','「明日で、最後ね」'];setTimeout(()=>{st('n',n+1);scr(`<h1>${N[n].t}、終わり</h1><p>麺をすする音だけがした。
+
+後ろで、小さな声がした。
+${L[n]}</p><button id="a">次の夜へ</button>`,'room');if(n==5)say('ashita',.8);on('a',()=>intro(n+1))},1900)}
+function ending(k){st('e',[...(sv('e')||[]),k]);st('n',0);G.classList.remove('hold');const more=`<button id="a">もう一度</button><p><small><a href="https://www.youtube.com/channel/UCUQbCxr5cnU7XUAjk6rn1Mg" target="_blank" rel="noopener">夜子の物語の本編（YouTube・無料）</a></small></p><small>絵と声のクレジット — 声: VOICEVOX:冥鳴ひまり ／ 絵: AIで作った画像に手を加えています</small>`;
+ if(k){ding();setTimeout(()=>say('samechau',1),1700);setTimeout(()=>say('oishii',.9),7000);scr(`<h1>ふたつの湯気</h1><p>三分、ふりむかなかった。
+
+となりに、だれかが座った。
+「カップラーメン、冷めちゃうわよ」
+
+七日目の夜が、明けていく。
+彼女は最後まで、のこさず食べた。</p><small>結末 一「冷めないうちに」</small>${more}`,'sit')}
+ else{tone(220,110,.3,2.4);setTimeout(()=>say('ashita',.9),1500);scr(`<h1>ふりむいた</h1><p>だれも、いなかった。
+
+ふたつ目のカップだけが、
+きれいに空になっていた。
+
+「また、明日」
+
+明日は、ないはずだった。</p><small>結末 二「空のカップ」 ／ もうひとつ、結末があります</small>${more}`,'b1')}on('a',title)}
+// ---- 操作
+const press=(id,k)=>{const b=$(id);const d=e=>{e.preventDefault();if(S){S[k]=1}b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}} ,u=()=>{if(S)S[k]=0;b.classList.remove('on')};b.addEventListener('pointerdown',d);['pointerup','pointercancel','lostpointercapture'].forEach(x=>b.addEventListener(x,u))};press('h','hold');press('t','turn');
+const K={' ':['h','hold'],ArrowLeft:['t','turn'],ArrowRight:['t','turn'],a:['t','turn']};
+addEventListener('keydown',e=>{const k=K[e.key];if(k&&S&&!S.done&&$('scr').style.display=='none'){e.preventDefault();S[k[1]]=1;$(k[0]).classList.add('on')}});addEventListener('keyup',e=>{const k=K[e.key];if(k&&S){S[k[1]]=0;$(k[0]).classList.remove('on')}});
+addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S)S.hold=S.turn=0;if(AC)AC.suspend()}else{lastT=performance.now();if(AC)AC.resume()}});
+['b0','b1','b2','b3','b4','catch','sit'].forEach(k=>{new Image().src='a/'+k+'.webp'});title();
+</script></body></html>
