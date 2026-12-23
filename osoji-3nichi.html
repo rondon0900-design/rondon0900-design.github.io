@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大掃除3日計画｜間取りと人数を選ぶだけ</title>
+<meta name="description" content="間取りと人数を選ぶと、大掃除を3日で終える順番・担当・時間の目安が出る無料の分担表です。子どもの分も分けられ、そのまま印刷できます。登録は不要です。">
+<link rel="canonical" href="https://rondon0900-design.github.io/osoji-3nichi.html">
+<meta property="og:title" content="大掃除3日計画｜間取りと人数を選ぶだけの分担表">
+<meta property="og:description" content="間取りと人数を選ぶと、大掃除を3日で終える順番・担当・時間の目安が出る無料の分担表です。子どもの分も分けられ、そのまま印刷できます。登録は不要です。">
+<meta property="og:url" content="https://rondon0900-design.github.io/osoji-3nichi.html">
+<meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SBSFC85H83"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SBSFC85H83');</script>
+<style>
+:root{--ink:#1d2b33;--paper:#f3f6f4;--card:#fff;--green:#1f6f5c;--line:#d3ded9;--sun:#f2b33d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:24px 16px 56px}
+h1{word-break:auto-phrase;text-wrap:balance;font-size:28px;line-height:1.35;margin:8px 0}
+h1 span{background:linear-gradient(transparent 65%,var(--sun) 65%)}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;padding:10px 16px;border:2px solid var(--line);background:var(--card);border-radius:8px;color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#bar{position:sticky;top:0;background:var(--paper);padding:12px 0;margin-top:20px}
+progress{width:100%;height:12px;accent-color:var(--green)}
+.day{background:var(--card);border-radius:12px;padding:16px;margin-top:16px;border-top:6px solid var(--green)}
+.day h2{margin:0;font-size:20px}
+.day p{margin:2px 0 8px;font-size:14px}
+label{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+input{width:22px;height:22px;flex:none;accent-color:var(--green)}
+label b{display:inline-block;min-width:4.5em;color:var(--green)}
+label small{display:block;color:#56676f}
+input:checked+div{text-decoration:line-through;opacity:.5}
+.act{margin-top:20px;font:inherit;padding:12px 20px;border:0;border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
+footer{margin-top:28px;font-size:14px;color:#56676f}
+@media print{fieldset,#bar,.act,footer a{display:none}body{background:#fff}.day{break-inside:avoid;padding:8px 0}label{padding:3px 0}}
+</style>
+</head>
+<body>
+<main>
+<h1>大掃除を<span>3日で終える</span>、うちの分担表</h1>
+<p>間取りと人数を選ぶと、順番と担当が出ます。上から下へ、床は最後です。</p>
+<fieldset><legend>間取り</legend><div class="opts" id="room"></div></fieldset>
+<fieldset><legend>掃除する人数</legend><div class="opts" id="people"></div></fieldset>
+<fieldset><legend>小学生以下の子ども</legend><div class="opts" id="kid"></div></fieldset>
+<div id="bar"><div id="count" aria-live="polite"></div><progress id="prog" value="0" max="1"></progress></div>
+<div id="plan"></div>
+<button class="act" onclick="print()">この分担表を印刷する</button>
+<footer>時間は目安です。汚れ方と住まいで変わります。ごみの年末最終収集日は、お住まいの市区町村で先に確かめてください。洗剤は表示を読み、塩素系と酸性を混ぜないでください。<br><a href="guide-oosouji.html">大掃除の道具と進め方のガイド</a>（このリンク先は広告を含みます）</footer>
+</main>
+<script>
+const ROOMS={"1R・1K":0,"1LDK":1,"2LDK":2,"3LDK以上":3};
+// [名前, 分, コツ, 子どもにもできる]
+function tasks(n){
+  const beds=[...Array(Math.max(n,1))].map((_,i)=>n?`部屋${i+1}の棚とほこり取り`:"寝る場所まわりのほこり取り");
+  return [
+    ["油と水まわり","温かい昼のうちに始めると汚れが落ちやすい",[
+      ["換気扇とレンジフード",45,"部品は先につけ置きして、待つ間に次へ"],
+      ["コンロとシンク",30,"油汚れのあとにシンクを洗う"],
+      ["冷蔵庫の中",20,"期限切れを出してから棚を拭く",true],
+      ["浴室",40,"洗剤を置く間にトイレへ"],
+      ["トイレと洗面台",30,"鏡、ボウル、床の順"]]],
+    ["部屋","上のほこりを落としてから、掃除機と拭き掃除",[
+      ["照明とエアコンのフィルター",30,"電源を切ってから。高い所は大人が担当"],
+      ...beds.map(b=>[b,25,"上の段から下の段へ",true]),
+      ...(n>=1?[["リビングの棚と家電",30,"乾いた布でほこりを取る",true]]:[]),
+      ["掃除機と床拭き",20+n*10,"奥の部屋から出口へ"]]],
+    ["窓・玄関・ごみ","砂とごみが出る場所を最後にまとめる",[
+      ["窓と網戸",20+n*15,"曇りの日は洗剤の跡が残りにくい"],
+      ["靴をそろえて靴箱を拭く",20,"履かない靴を分ける",true],
+      ["玄関のたたきを掃く",10,"掃いてから固く絞った布で拭く",true],
+      ["ごみをまとめて出す",15,"収集日の朝に出せる形にする"]]]
+  ];
+}
+const state={room:"2LDK",people:2,kid:"いない"};
+let done=new Set();
+function choices(id,list,fmt){
+  const el=document.getElementById(id);
+  el.innerHTML="";
+  list.forEach(v=>{
+    const b=document.createElement("button");
+    b.type="button";b.textContent=fmt?fmt(v):v;
+    b.setAttribute("aria-pressed",state[id]===v);
+    b.onclick=()=>{state[id]=v;done.clear();render()};
+    el.appendChild(b);
+  });
+}
+function render(){
+  const solo=state.people===1;
+  if(solo)state.kid="いない";
+  choices("room",Object.keys(ROOMS));
+  choices("people",[1,2,3,4,5],v=>v+"人");
+  choices("kid",solo?["いない"]:["いない","いる"]);
+  const kid=state.kid==="いる";
+  const names=[...Array(state.people)].map((_,i)=>solo?"自分":kid&&i===state.people-1?"子ども":"大人"+(i+1));
+  let id=0,html="";
+  tasks(ROOMS[state.room]).forEach(([title,tip,list],d)=>{
+    // 子どもの分を先に決め、残りは長い作業から手の空いている人へ
+    const load=names.map(()=>0),who=[];
+    const k=names.indexOf("子ども");
+    list.map((t,i)=>i).sort((a,b)=>list[b][1]-list[a][1]).forEach(i=>{
+      let best=-1;
+      load.forEach((m,p)=>{
+        if(p===k&&!list[i][3])return;
+        if(best<0||m<load[best])best=p;
+      });
+      who[i]=best;load[best]+=list[i][1];
+    });
+    const sum=names.map((n,p)=>`${n} ${load[p]}分`).join("、");
+    html+=`<section class="day"><h2>${d+1}日目　${title}</h2><p>${tip}<br>${sum}</p>`;
+    list.forEach((t,i)=>{
+      html+=`<label><input type="checkbox" data-i="${id++}"><div><b>${names[who[i]]}</b>${t[0]}（${t[1]}分）<small>${t[2]}</small></div></label>`;
+    });
+    html+="</section>";
+  });
+  const plan=document.getElementById("plan");
+  plan.innerHTML=html;
+  const update=()=>{
+    document.getElementById("count").textContent=`終わった作業 ${done.size} / ${id}`;
+    const p=document.getElementById("prog");p.max=id;p.value=done.size;
+  };
+  plan.querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?done.add(c.dataset.i):done.delete(c.dataset.i);update()});
+  update();
+}
+render();
+</script>
+</body>
+</html>
