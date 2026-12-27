@@ -70,6 +70,7 @@ main{max-width:1040px}.k h1{font-size:1.7rem;line-height:1.35;margin:20px 0 6px;
 var L=[].slice.call(r.querySelectorAll('li[data-k]')).map(function(e){return[e,n(e.getAttribute('data-k'))]}),D=r.querySelectorAll('.k-more'),H=r.querySelectorAll('[data-hide]');
 q.addEventListener('input',function(){var w=n(q.value).split(/\s+/).filter(Boolean),c=0;L.forEach(function(x){var ok=w.every(function(k){return x[1].indexOf(k)>=0});x[0].hidden=!ok;if(ok)c++});D.forEach(function(d){d.open=w.length>0;d.hidden=w.length>0&&!d.querySelector('li:not([hidden])')});H.forEach(function(e){e.hidden=w.length>0});r.querySelectorAll('.k-g,[data-list]').forEach(function(e){e.hidden=w.length>0&&!e.querySelector('li[data-k]:not([hidden])')});h.textContent=w.length?(c?c+'件見つかりました':'見つかりませんでした。短い言葉で試してください'):''})})();</script>
 </main><footer>
+<p>【PR】楽天市場の気になる商品は<a href="https://room.rakuten.co.jp/room_ruababu/items" rel="sponsored noopener" target="_blank">楽天ROOM「るあばぶ」</a>にも集めています。</p>
 <p>Amazonのアソシエイトとして、暮らしの人気モノ図鑑は適格販売により収入を得ています。</p>
 <p>© 2026 暮らしの人気モノ図鑑｜<a href="about.html">運営者情報・プライバシーポリシー・免責事項・お問い合わせ</a></p>
 </footer>

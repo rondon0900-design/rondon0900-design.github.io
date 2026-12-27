@@ -100,6 +100,7 @@ PAGE = Template("""<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <p class="pr">【PR・広告表記】Amazonのアソシエイトとして、{{ site }}は適格販売により収入を得ています。また、本ページはプロモーション（アフィリエイト広告）を含みます。価格・在庫は更新時点（{{ updated }}）の情報です。</p>
 {{ body }}
 </main><footer>
+<p>【PR】楽天市場の気になる商品は<a href="https://room.rakuten.co.jp/room_ruababu/items" rel="sponsored noopener" target="_blank">楽天ROOM「るあばぶ」</a>にも集めています。</p>
 <p>Amazonのアソシエイトとして、{{ site }}は適格販売により収入を得ています。</p>
 <p>© {{ year }} {{ site }}｜<a href="{{ base }}about.html">運営者情報・プライバシーポリシー・免責事項・お問い合わせ</a></p>
 </footer>
